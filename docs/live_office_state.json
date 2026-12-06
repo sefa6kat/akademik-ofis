@@ -1,13 +1,84 @@
 {
-  "status": "idle",
-  "stage_number": 0,
+  "status": "running",
+  "stage_number": 1,
   "total_stages": 7,
   "review_round": 0,
   "total_review_rounds": 10,
   "rigor_score": 0,
   "active_agent": "koordinator",
-  "speech_text_tr": "Sanal Araştırma Ofisi bulut bağlantısına hazır.",
+  "handoff_from": "koordinator",
+  "handoff_to": "kalibrator",
+  "speech_text_tr": "Hocam yeni görev alındı. 'Bölgesel Kapalı Havza Göllerinde (Van, Urmiye, Sevan ve Hazar) Uydu Tabanlı Göl Yüzey Suyu Sıcaklığı (LSWT) Isınma Hızları, Rejim Kırılmaları ve Buharlaşma Kaynaklı Su Bütçesi Açığı (1995–2025)' çalışması için veri giriş hattını açıyorum.",
   "selected_journal": "-",
   "verified_doi_count": 0,
-  "recent_events": []
+  "calibrated_columns": 0,
+  "figures_ready": 0,
+  "master_zip_path": "",
+  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47647380427",
+  "updated_at_utc": "2026-12-06T12:09:14.827249+00:00",
+  "agents": {
+    "koordinator": {
+      "id": "koordinator",
+      "name": "Doç. Dr. Selim (Baş Koordinatör)",
+      "role": "İş İstasyonu Yöneticisi & Paket Teslimatı",
+      "desk_x": 155,
+      "desk_y": 125,
+      "voice_pitch": 0.95,
+      "voice_rate": 1.02
+    },
+    "kalibrator": {
+      "id": "kalibrator",
+      "name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
+      "role": "Excel Denetimi & Literatür Kalibrasyonu",
+      "desk_x": 455,
+      "desk_y": 125,
+      "voice_pitch": 1.15,
+      "voice_rate": 1.04
+    },
+    "literatur": {
+      "id": "literatur",
+      "name": "Arş. Gör. Mert (Literatür & DOI Avcısı)",
+      "role": "OpenAlex / Crossref & Gerçek DOI Doğrulama",
+      "desk_x": 755,
+      "desk_y": 125,
+      "voice_pitch": 1.0,
+      "voice_rate": 1.06
+    },
+    "istatistik": {
+      "id": "istatistik",
+      "name": "Dr. Kaan (İstatistik & 600 DPI Grafik)",
+      "role": "HC3 Regresyon, FDR, PCA & Ekstrem Görseller",
+      "desk_x": 155,
+      "desk_y": 365,
+      "voice_pitch": 0.9,
+      "voice_rate": 1.0
+    },
+    "yazar": {
+      "id": "yazar",
+      "name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
+      "role": "Dergi Eşleştirme & OMML Word Makale Yazımı",
+      "desk_x": 455,
+      "desk_y": 365,
+      "voice_pitch": 1.1,
+      "voice_rate": 1.0
+    },
+    "hakem": {
+      "id": "hakem",
+      "name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
+      "role": "10x İzole Pencere 'Hakemlik Yap / Yüzüme Vur'",
+      "desk_x": 755,
+      "desk_y": 365,
+      "voice_pitch": 0.82,
+      "voice_rate": 0.98
+    }
+  },
+  "recent_events": [
+    {
+      "time": "12:09:14",
+      "stage": 1,
+      "agent_id": "koordinator",
+      "agent_name": "Doç. Dr. Selim (Baş Koordinatör)",
+      "message": "Hocam yeni görev alındı. 'Bölgesel Kapalı Havza Göllerinde (Van, Urmiye, Sevan ve Hazar) Uydu Tabanlı Göl Yüzey Suyu Sıcaklığı (LSWT) Isınma Hızları, Rejim Kırılmaları ve Buharlaşma Kaynaklı Su Bütçesi Açığı (1995–2025)' çalışması için veri giriş hattını açıyorum."
+    }
+  ]
 }
