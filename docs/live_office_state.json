@@ -4,18 +4,18 @@
   "total_stages": 7,
   "review_round": 1,
   "total_review_rounds": 3,
-  "rigor_score": 38,
-  "active_agent": "yazar",
-  "handoff_from": "hakem",
-  "handoff_to": "yazar",
-  "speech_text_tr": "1. Tur hakem puanı 38. Eleştiri: Fatal Econometric Flaw: The reported OLS regression model uses 'Lake_ID' (an arbitrary categorical integer cod... Word makalesini ve tabloları güncelliyorum.",
+  "rigor_score": 0,
+  "active_agent": "hakem",
+  "handoff_from": "yazar",
+  "handoff_to": "hakem",
+  "speech_text_tr": "İzole Hakem Penceresi 1 bölü 3 açıldı! Journal of Hydrology standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor.",
   "selected_journal": "Journal of Hydrology",
   "verified_doi_count": 32,
   "calibrated_columns": 0,
   "figures_ready": 5,
   "master_zip_path": "",
-  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47657179515",
-  "updated_at_utc": "2026-12-06T14:07:48.163859+00:00",
+  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47657331508",
+  "updated_at_utc": "2026-12-06T14:14:22.376726+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -109,25 +109,11 @@
       "message": "İstatistik tabloları ve 5 adet 600 DPI grafik masama ulaştı. En uygun abonelikli SCIE dergiyi seçip yerleşik Word denklemleriyle ilk makale taslağını yazıyorum."
     },
     {
-      "time": "14:06:55",
+      "time": "14:14:22",
       "stage": 6,
       "agent_id": "hakem",
       "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
       "message": "İzole Hakem Penceresi 1 bölü 3 açıldı! Journal of Hydrology standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "14:07:36",
-      "stage": 6,
-      "agent_id": "kalibrator",
-      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
-      "message": "1. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum."
-    },
-    {
-      "time": "14:07:48",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "1. Tur hakem puanı 38. Eleştiri: Fatal Econometric Flaw: The reported OLS regression model uses 'Lake_ID' (an arbitrary categorical integer cod... Word makalesini ve tabloları güncelliyorum."
     }
   ]
 }
