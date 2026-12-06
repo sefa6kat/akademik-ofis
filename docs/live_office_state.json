@@ -5,17 +5,17 @@
   "review_round": 2,
   "total_review_rounds": 10,
   "rigor_score": 58,
-  "active_agent": "kalibrator",
+  "active_agent": "yazar",
   "handoff_from": "hakem",
-  "handoff_to": "kalibrator",
-  "speech_text_tr": "2. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum.",
+  "handoff_to": "yazar",
+  "speech_text_tr": "2. Tur hakem puanı 58. Eleştiri: HC3 regression model claims to predict 'Rakım (m)' (elevation) as the dependent variable while simultaneously ... Word makalesini ve tabloları güncelliyorum.",
   "selected_journal": "Science of the Total Environment",
   "verified_doi_count": 32,
   "calibrated_columns": 0,
   "figures_ready": 5,
   "master_zip_path": "",
   "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47665407318",
-  "updated_at_utc": "2026-12-06T15:27:06.327746+00:00",
+  "updated_at_utc": "2026-12-06T15:27:14.830497+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -142,6 +142,13 @@
       "agent_id": "kalibrator",
       "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
       "message": "2. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum."
+    },
+    {
+      "time": "15:27:14",
+      "stage": 6,
+      "agent_id": "yazar",
+      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
+      "message": "2. Tur hakem puanı 58. Eleştiri: HC3 regression model claims to predict 'Rakım (m)' (elevation) as the dependent variable while simultaneously ... Word makalesini ve tabloları güncelliyorum."
     }
   ]
 }
