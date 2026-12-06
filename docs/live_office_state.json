@@ -1,0 +1,13 @@
+{
+  "status": "idle",
+  "stage_number": 0,
+  "total_stages": 7,
+  "review_round": 0,
+  "total_review_rounds": 10,
+  "rigor_score": 0,
+  "active_agent": "koordinator",
+  "speech_text_tr": "Sanal Araştırma Ofisi bulut bağlantısına hazır.",
+  "selected_journal": "-",
+  "verified_doi_count": 0,
+  "recent_events": []
+}

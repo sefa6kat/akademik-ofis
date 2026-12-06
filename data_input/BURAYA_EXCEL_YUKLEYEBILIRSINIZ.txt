@@ -1,0 +1,1 @@
+Gondereceginiz deneysel Excel (.xlsx) veya CSV dosyalarini Google Drive klasorunuze veya dogrudan bu klasore birakabilirsiniz.
