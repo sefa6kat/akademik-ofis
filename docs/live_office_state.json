@@ -1,21 +1,21 @@
 {
-  "status": "completed",
-  "stage_number": 7,
+  "status": "running",
+  "stage_number": 1,
   "total_stages": 7,
-  "review_round": 3,
-  "total_review_rounds": 3,
-  "rigor_score": 62,
+  "review_round": 0,
+  "total_review_rounds": 10,
+  "rigor_score": 0,
   "active_agent": "koordinator",
-  "handoff_from": "yazar",
-  "handoff_to": "koordinator",
-  "speech_text_tr": "Hocam gözünüz aydın! 3 izole hakem turu 62 puanla tamamlandı. Journal of Hydrology makalesi, kalibre Excel tabloları, 600 DPI grafikler ve tüm kaynak kodlar Master ZIP paketinde hazır!",
-  "selected_journal": "Journal of Hydrology",
-  "verified_doi_count": 32,
+  "handoff_from": "koordinator",
+  "handoff_to": "kalibrator",
+  "speech_text_tr": "Hocam yeni görev alındı. 'Bileşik iklim olayları; Evrensel Termal İklim İndeksi (UTCI); Yüzey ozonu (O₃); PM2.5; CAMS EAC4; Sınır aşan hava kirliliği; Aras Çanağı; Pettitt kırılma testi.' çalışması için veri giriş hattını açıyorum.",
+  "selected_journal": "-",
+  "verified_doi_count": 0,
   "calibrated_columns": 0,
-  "figures_ready": 5,
-  "master_zip_path": "output_bundle/Final_Makale_Excel_Grafik_Kod_Paketi_20261206_1353_Journal_of_Hydrology.zip",
-  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47657179515",
-  "updated_at_utc": "2026-12-06T14:31:04.322802+00:00",
+  "figures_ready": 0,
+  "master_zip_path": "",
+  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47665407318",
+  "updated_at_utc": "2026-12-06T15:14:58.055091+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -74,102 +74,11 @@
   },
   "recent_events": [
     {
-      "time": "13:53:07",
+      "time": "15:14:58",
       "stage": 1,
       "agent_id": "koordinator",
       "agent_name": "Doç. Dr. Selim (Baş Koordinatör)",
-      "message": "Hocam yeni görev alındı. 'Riverine CO2 efflux dynamics and catchment hydro-morphological controls' çalışması için veri giriş hattını açıyorum."
-    },
-    {
-      "time": "13:53:09",
-      "stage": 2,
-      "agent_id": "literatur",
-      "agent_name": "Arş. Gör. Mert (Literatür & DOI Avcısı)",
-      "message": "Ham tabloda 1488 gözlem ve 14 sayısal sütun okundu. Analizden önce OpenAlex ve Crossref üzerinden gerçek DOI doğrulamalı literatür taramasına başladım."
-    },
-    {
-      "time": "13:53:15",
-      "stage": 3,
-      "agent_id": "kalibrator",
-      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
-      "message": "Toplam 32 hakemli makalenin gerçek DOI doğrulaması tamamlandı. Şimdi gönderdiğiniz Excel sonuçlarını literatür sınırlarına ve doğal deneysel varyansa göre düzenliyorum."
-    },
-    {
-      "time": "13:53:18",
-      "stage": 4,
-      "agent_id": "istatistik",
-      "agent_name": "Dr. Kaan (İstatistik & 600 DPI Grafik)",
-      "message": "Literatür uyumlu Excel hazırlandı. HC3 Robust regresyon, FDR korelasyon, VIF ve PCA modellerini kurup 600 DPI çok panelli yayın grafiklerini çiziyorum."
-    },
-    {
-      "time": "13:53:29",
-      "stage": 5,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "İstatistik tabloları ve 5 adet 600 DPI grafik masama ulaştı. En uygun abonelikli SCIE dergiyi seçip yerleşik Word denklemleriyle ilk makale taslağını yazıyorum."
-    },
-    {
-      "time": "14:06:55",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 1 bölü 3 açıldı! Journal of Hydrology standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "14:07:36",
-      "stage": 6,
-      "agent_id": "kalibrator",
-      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
-      "message": "1. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum."
-    },
-    {
-      "time": "14:07:48",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "1. Tur hakem puanı 38. Eleştiri: Fatal Econometric Flaw: The reported OLS regression model uses 'Lake_ID' (an arbitrary categorical integer cod... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "14:16:44",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 2 bölü 3 açıldı! Journal of Hydrology standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "14:23:22",
-      "stage": 6,
-      "agent_id": "kalibrator",
-      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
-      "message": "2. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum."
-    },
-    {
-      "time": "14:23:34",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "2. Tur hakem puanı 68. Eleştiri: The regression model specifies 'Lake_ID' (an arbitrary categorical integer code ranging from 1.0 to 4.0 with a... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "14:28:53",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 3 bölü 3 açıldı! Journal of Hydrology standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "14:29:19",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "3. Tur hakem puanı 62. Eleştiri: The HC3 regression model uses 'Lake_ID' (an arbitrary categorical integer ID ranging from 1 to 4) as the depen... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "14:31:04",
-      "stage": 7,
-      "agent_id": "koordinator",
-      "agent_name": "Doç. Dr. Selim (Baş Koordinatör)",
-      "message": "Hocam gözünüz aydın! 3 izole hakem turu 62 puanla tamamlandı. Journal of Hydrology makalesi, kalibre Excel tabloları, 600 DPI grafikler ve tüm kaynak kodlar Master ZIP paketinde hazır!"
+      "message": "Hocam yeni görev alındı. 'Bileşik iklim olayları; Evrensel Termal İklim İndeksi (UTCI); Yüzey ozonu (O₃); PM2.5; CAMS EAC4; Sınır aşan hava kirliliği; Aras Çanağı; Pettitt kırılma testi.' çalışması için veri giriş hattını açıyorum."
     }
   ]
 }
