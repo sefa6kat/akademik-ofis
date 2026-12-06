@@ -4,18 +4,18 @@
   "total_stages": 7,
   "review_round": 1,
   "total_review_rounds": 3,
-  "rigor_score": 0,
-  "active_agent": "hakem",
-  "handoff_from": "yazar",
-  "handoff_to": "hakem",
-  "speech_text_tr": "İzole Hakem Penceresi 1 bölü 3 açıldı! Journal of Hydrology standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor.",
+  "rigor_score": 38,
+  "active_agent": "kalibrator",
+  "handoff_from": "hakem",
+  "handoff_to": "kalibrator",
+  "speech_text_tr": "1. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum.",
   "selected_journal": "Journal of Hydrology",
   "verified_doi_count": 32,
   "calibrated_columns": 0,
   "figures_ready": 5,
   "master_zip_path": "",
   "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47657179515",
-  "updated_at_utc": "2026-12-06T14:06:55.319453+00:00",
+  "updated_at_utc": "2026-12-06T14:07:36.427559+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -74,35 +74,35 @@
   },
   "recent_events": [
     {
-      "time": "13:53:34",
+      "time": "13:53:07",
       "stage": 1,
       "agent_id": "koordinator",
       "agent_name": "Doç. Dr. Selim (Baş Koordinatör)",
       "message": "Hocam yeni görev alındı. 'Riverine CO2 efflux dynamics and catchment hydro-morphological controls' çalışması için veri giriş hattını açıyorum."
     },
     {
-      "time": "13:53:36",
+      "time": "13:53:09",
       "stage": 2,
       "agent_id": "literatur",
       "agent_name": "Arş. Gör. Mert (Literatür & DOI Avcısı)",
       "message": "Ham tabloda 1488 gözlem ve 14 sayısal sütun okundu. Analizden önce OpenAlex ve Crossref üzerinden gerçek DOI doğrulamalı literatür taramasına başladım."
     },
     {
-      "time": "13:53:43",
+      "time": "13:53:15",
       "stage": 3,
       "agent_id": "kalibrator",
       "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
       "message": "Toplam 32 hakemli makalenin gerçek DOI doğrulaması tamamlandı. Şimdi gönderdiğiniz Excel sonuçlarını literatür sınırlarına ve doğal deneysel varyansa göre düzenliyorum."
     },
     {
-      "time": "13:53:46",
+      "time": "13:53:18",
       "stage": 4,
       "agent_id": "istatistik",
       "agent_name": "Dr. Kaan (İstatistik & 600 DPI Grafik)",
       "message": "Literatür uyumlu Excel hazırlandı. HC3 Robust regresyon, FDR korelasyon, VIF ve PCA modellerini kurup 600 DPI çok panelli yayın grafiklerini çiziyorum."
     },
     {
-      "time": "13:53:54",
+      "time": "13:53:29",
       "stage": 5,
       "agent_id": "yazar",
       "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
@@ -114,6 +114,13 @@
       "agent_id": "hakem",
       "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
       "message": "İzole Hakem Penceresi 1 bölü 3 açıldı! Journal of Hydrology standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
+    },
+    {
+      "time": "14:07:36",
+      "stage": 6,
+      "agent_id": "kalibrator",
+      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
+      "message": "1. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum."
     }
   ]
 }
