@@ -2,20 +2,20 @@
   "status": "running",
   "stage_number": 6,
   "total_stages": 7,
-  "review_round": 2,
+  "review_round": 3,
   "total_review_rounds": 3,
   "rigor_score": 62,
-  "active_agent": "yazar",
-  "handoff_from": "hakem",
-  "handoff_to": "yazar",
-  "speech_text_tr": "2. Tur hakem puanı 62. Eleştiri: The OLS regression model specifies Lake_ID (a categorical or arbitrary index variable with mean 2.5 and min/ma... Word makalesini ve tabloları güncelliyorum.",
+  "active_agent": "hakem",
+  "handoff_from": "yazar",
+  "handoff_to": "hakem",
+  "speech_text_tr": "İzole Hakem Penceresi 3 bölü 3 açıldı! Journal of Hydrology standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor.",
   "selected_journal": "Journal of Hydrology",
   "verified_doi_count": 32,
   "calibrated_columns": 0,
   "figures_ready": 5,
   "master_zip_path": "",
   "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47657331508",
-  "updated_at_utc": "2026-12-06T14:17:12.902483+00:00",
+  "updated_at_utc": "2026-12-06T14:18:11.839987+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -142,6 +142,13 @@
       "agent_id": "yazar",
       "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
       "message": "2. Tur hakem puanı 62. Eleştiri: The OLS regression model specifies Lake_ID (a categorical or arbitrary index variable with mean 2.5 and min/ma... Word makalesini ve tabloları güncelliyorum."
+    },
+    {
+      "time": "14:18:11",
+      "stage": 6,
+      "agent_id": "hakem",
+      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
+      "message": "İzole Hakem Penceresi 3 bölü 3 açıldı! Journal of Hydrology standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
     }
   ]
 }
