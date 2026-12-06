@@ -1,0 +1,121 @@
+name: "7/24 Otonom Akademik Istasyon v4 (Bulut Web Link + Sanal Ofis + 10x Hakem)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      calisma_modu:
+        description: "Veri Giris Modu"
+        required: true
+        default: "drive_or_local"
+        type: choice
+        options:
+          - drive_or_local
+          - url_fetch
+          - autonomous
+      veri_kaynagi:
+        description: "Excel/CSV dosya adi (orn: deney.xlsx) VEYA veri URL adresi"
+        required: false
+        default: ""
+        type: string
+      arastirma_konusu:
+        description: "Arastirma konusu / deneysel kurgu ozeti"
+        required: true
+        default: "Riverine CO2 efflux dynamics and catchment hydro-morphological controls"
+        type: string
+      literatur_excel_kalibrasyonu:
+        description: "Once literaturu tarayip gonderilen Excel sonuclarini duzenle"
+        required: true
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+      sert_hakem_tur_sayisi:
+        description: "Farkli pencerelerde 'Hakemlik yap / Yuzume vur' tekrar sayisi"
+        required: true
+        default: "10"
+        type: choice
+        options:
+          - "10"
+          - "5"
+          - "3"
+          - "1"
+      hedef_dil:
+        description: "Makale Yazim Dili"
+        required: true
+        default: "English"
+        type: choice
+        options:
+          - English
+          - Turkish
+      dergi_filtresi:
+        description: "Hedef Dergi Sinifi"
+        required: true
+        default: "SCIE_Subscription_Q1_Q4"
+        type: choice
+        options:
+          - SCIE_Subscription_Q1_Q4
+          - SCIE_Q1_Q2_Only
+          - SCIE_All_Including_OA
+      ozel_notlar:
+        description: "Deneysel detaylar (tekerrur sayisi, birimler, ozel sinirliliklar)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  run-autonomous-workstation-v4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Depo Kodlarini Cek
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python 3.11 Kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: R ve ggplot2 Yuksek Cozunurluklu Grafik Ortami Kurulumu
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y r-base r-cran-ggplot2 r-cran-viridislite libnetcdf-dev
+
+      - name: Python Bilimsel Kutuphanelerinin Kurulumu
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Otonom 7 Asamali Sistemin Calistirilmasi (Canli Sanal Ofis Yayiniyla)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          GDRIVE_INPUT_FOLDER_ID: ${{ secrets.GDRIVE_INPUT_FOLDER_ID }}
+          GDRIVE_OUTPUT_FOLDER_ID: ${{ secrets.GDRIVE_OUTPUT_FOLDER_ID }}
+          CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+          WORKSTATION_MODE: ${{ inputs.calisma_modu }}
+          WORKSTATION_DATA_SOURCE: ${{ inputs.veri_kaynagi }}
+          WORKSTATION_TOPIC: ${{ inputs.arastirma_konusu }}
+          ENABLE_LIT_CALIBRATION: ${{ inputs.literatur_excel_kalibrasyonu }}
+          ADVERSARIAL_REVIEW_ROUNDS: ${{ inputs.sert_hakem_tur_sayisi }}
+          WORKSTATION_LANGUAGE: ${{ inputs.hedef_dil }}
+          WORKSTATION_JOURNAL_FILTER: ${{ inputs.dergi_filtresi }}
+          WORKSTATION_NOTES: ${{ inputs.ozel_notlar }}
+        run: |
+          python main_orchestrator.py
+
+      - name: Nihai Master ZIP Paketini (Makale + Excel + 600 DPI Grafikler + Kodlar) Yukle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Final_Master_Makale_Paketi_${{ github.run_number }}
+          path: output_bundle/*.zip
+          retention-days: 60
