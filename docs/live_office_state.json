@@ -1,21 +1,21 @@
 {
   "status": "running",
-  "stage_number": 1,
+  "stage_number": 2,
   "total_stages": 7,
   "review_round": 0,
   "total_review_rounds": 10,
   "rigor_score": 0,
-  "active_agent": "koordinator",
-  "handoff_from": "koordinator",
-  "handoff_to": "kalibrator",
-  "speech_text_tr": "Hocam yeni görev alındı. 'Bileşik iklim olayları; Evrensel Termal İklim İndeksi (UTCI); Yüzey ozonu (O₃); PM2.5; CAMS EAC4; Sınır aşan hava kirliliği; Aras Çanağı; Pettitt kırılma testi.' çalışması için veri giriş hattını açıyorum.",
+  "active_agent": "literatur",
+  "handoff_from": "kalibrator",
+  "handoff_to": "literatur",
+  "speech_text_tr": "Ham tabloda 132 gözlem ve 14 sayısal sütun okundu. Analizden önce OpenAlex ve Crossref üzerinden gerçek DOI doğrulamalı literatür taramasına başladım.",
   "selected_journal": "-",
   "verified_doi_count": 0,
   "calibrated_columns": 0,
   "figures_ready": 0,
   "master_zip_path": "",
   "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47665407318",
-  "updated_at_utc": "2026-12-06T15:14:58.055091+00:00",
+  "updated_at_utc": "2026-12-06T15:15:00.146201+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -79,6 +79,13 @@
       "agent_id": "koordinator",
       "agent_name": "Doç. Dr. Selim (Baş Koordinatör)",
       "message": "Hocam yeni görev alındı. 'Bileşik iklim olayları; Evrensel Termal İklim İndeksi (UTCI); Yüzey ozonu (O₃); PM2.5; CAMS EAC4; Sınır aşan hava kirliliği; Aras Çanağı; Pettitt kırılma testi.' çalışması için veri giriş hattını açıyorum."
+    },
+    {
+      "time": "15:15:00",
+      "stage": 2,
+      "agent_id": "literatur",
+      "agent_name": "Arş. Gör. Mert (Literatür & DOI Avcısı)",
+      "message": "Ham tabloda 132 gözlem ve 14 sayısal sütun okundu. Analizden önce OpenAlex ve Crossref üzerinden gerçek DOI doğrulamalı literatür taramasına başladım."
     }
   ]
 }
