@@ -1,21 +1,21 @@
 {
   "status": "running",
-  "stage_number": 2,
+  "stage_number": 1,
   "total_stages": 7,
   "review_round": 0,
   "total_review_rounds": 10,
   "rigor_score": 0,
-  "active_agent": "literatur",
-  "handoff_from": "kalibrator",
-  "handoff_to": "literatur",
-  "speech_text_tr": "Ham tabloda 4 gözlem ve 0 sayısal sütun okundu. Analizden önce OpenAlex ve Crossref üzerinden gerçek DOI doğrulamalı literatür taramasına başladım.",
+  "active_agent": "koordinator",
+  "handoff_from": "koordinator",
+  "handoff_to": "kalibrator",
+  "speech_text_tr": "Hocam yeni görev alındı. 'Riverine CO2 efflux dynamics and catchment hydro-morphological controls' çalışması için veri giriş hattını açıyorum.",
   "selected_journal": "-",
   "verified_doi_count": 0,
   "calibrated_columns": 0,
   "figures_ready": 0,
   "master_zip_path": "",
-  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47647565009",
-  "updated_at_utc": "2026-12-06T12:12:07.429841+00:00",
+  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47653069788",
+  "updated_at_utc": "2026-12-06T13:12:45.938909+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -74,18 +74,11 @@
   },
   "recent_events": [
     {
-      "time": "12:12:05",
+      "time": "13:12:45",
       "stage": 1,
       "agent_id": "koordinator",
       "agent_name": "Doç. Dr. Selim (Baş Koordinatör)",
-      "message": "Hocam yeni görev alındı. 'Bölgesel Kapalı Havza Göllerinde (Van, Urmiye, Sevan ve Hazar) Uydu Tabanlı Göl Yüzey Suyu Sıcaklığı (LSWT) Isınma Hızları, Rejim Kırılmaları ve Buharlaşma Kaynaklı Su Bütçesi Açığı (1995–2025)' çalışması için veri giriş hattını açıyorum."
-    },
-    {
-      "time": "12:12:07",
-      "stage": 2,
-      "agent_id": "literatur",
-      "agent_name": "Arş. Gör. Mert (Literatür & DOI Avcısı)",
-      "message": "Ham tabloda 4 gözlem ve 0 sayısal sütun okundu. Analizden önce OpenAlex ve Crossref üzerinden gerçek DOI doğrulamalı literatür taramasına başladım."
+      "message": "Hocam yeni görev alındı. 'Riverine CO2 efflux dynamics and catchment hydro-morphological controls' çalışması için veri giriş hattını açıyorum."
     }
   ]
 }
