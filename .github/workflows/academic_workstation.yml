@@ -1,4 +1,4 @@
-name: "7/24 Otonom Akademik Istasyon v4 (Bulut Web Link + Sanal Ofis + 10x Hakem)"
+name: ".github/workflows/academic_workstation.yml"
 
 on:
   workflow_dispatch:
