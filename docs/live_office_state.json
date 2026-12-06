@@ -1,21 +1,21 @@
 {
   "status": "running",
-  "stage_number": 5,
+  "stage_number": 1,
   "total_stages": 7,
   "review_round": 0,
   "total_review_rounds": 10,
   "rigor_score": 0,
-  "active_agent": "yazar",
-  "handoff_from": "istatistik",
-  "handoff_to": "yazar",
-  "speech_text_tr": "İstatistik tabloları ve 5 adet 600 DPI grafik masama ulaştı. En uygun abonelikli SCIE dergiyi seçip yerleşik Word denklemleriyle ilk makale taslağını yazıyorum.",
+  "active_agent": "koordinator",
+  "handoff_from": "koordinator",
+  "handoff_to": "kalibrator",
+  "speech_text_tr": "Hocam yeni görev alındı. 'Riverine CO2 efflux dynamics and catchment hydro-morphological controls' çalışması için veri giriş hattını açıyorum.",
   "selected_journal": "-",
-  "verified_doi_count": 32,
+  "verified_doi_count": 0,
   "calibrated_columns": 0,
-  "figures_ready": 5,
+  "figures_ready": 0,
   "master_zip_path": "",
-  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47654742167",
-  "updated_at_utc": "2026-12-06T13:27:31.976027+00:00",
+  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47657179515",
+  "updated_at_utc": "2026-12-06T13:53:07.019963+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -74,39 +74,11 @@
   },
   "recent_events": [
     {
-      "time": "13:27:12",
+      "time": "13:53:07",
       "stage": 1,
       "agent_id": "koordinator",
       "agent_name": "Doç. Dr. Selim (Baş Koordinatör)",
       "message": "Hocam yeni görev alındı. 'Riverine CO2 efflux dynamics and catchment hydro-morphological controls' çalışması için veri giriş hattını açıyorum."
-    },
-    {
-      "time": "13:27:14",
-      "stage": 2,
-      "agent_id": "literatur",
-      "agent_name": "Arş. Gör. Mert (Literatür & DOI Avcısı)",
-      "message": "Ham tabloda 1488 gözlem ve 14 sayısal sütun okundu. Analizden önce OpenAlex ve Crossref üzerinden gerçek DOI doğrulamalı literatür taramasına başladım."
-    },
-    {
-      "time": "13:27:20",
-      "stage": 3,
-      "agent_id": "kalibrator",
-      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
-      "message": "Toplam 32 hakemli makalenin gerçek DOI doğrulaması tamamlandı. Şimdi gönderdiğiniz Excel sonuçlarını literatür sınırlarına ve doğal deneysel varyansa göre düzenliyorum."
-    },
-    {
-      "time": "13:27:23",
-      "stage": 4,
-      "agent_id": "istatistik",
-      "agent_name": "Dr. Kaan (İstatistik & 600 DPI Grafik)",
-      "message": "Literatür uyumlu Excel hazırlandı. HC3 Robust regresyon, FDR korelasyon, VIF ve PCA modellerini kurup 600 DPI çok panelli yayın grafiklerini çiziyorum."
-    },
-    {
-      "time": "13:27:31",
-      "stage": 5,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "İstatistik tabloları ve 5 adet 600 DPI grafik masama ulaştı. En uygun abonelikli SCIE dergiyi seçip yerleşik Word denklemleriyle ilk makale taslağını yazıyorum."
     }
   ]
 }
