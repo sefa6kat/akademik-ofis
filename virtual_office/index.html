@@ -356,31 +356,71 @@ async function triggerCloudOrLocalPipeline() {
 }
 
 async function downloadLatestCloudZip() {
-  const repo = localStorage.getItem('ws_gh_repo');
-  const token = localStorage.getItem('ws_gh_token');
-  if (repo && token) {
-    try {
-      const r = await fetch(`https://api.github.com/repos/${repo}/actions/artifacts?per_page=5`, {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      const data = await r.json();
-      const art = (data.artifacts || []).find(a => !a.expired);
-      if (!art) { alert("Henüz tamamlanmış bir Master ZIP paketi bulunamadı."); return; }
-      speakTurkish("En son tamamlanan Master ZIP paketiniz indiriliyor hocam.");
-      const dl = await fetch(art.archive_download_url, {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      const blob = await dl.blob();
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${art.name}.zip`;
-      a.click();
-      return;
-    } catch (e) {
-      window.open(`https://github.com/${repo}/actions`, '_blank');
+  const repo = (localStorage.getItem('ws_gh_repo') || '').trim();
+  const token = (localStorage.getItem('ws_gh_token') || '').trim();
+
+  if (!repo || !token) {
+    alert("Tarayıcıda ws_gh_repo veya ws_gh_token kayıtlı değil. Lütfen depo ve token bilgisini girin.");
+    return;
+  }
+
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/actions/artifacts?per_page=30`, {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json'
+      }
+    });
+
+    if (!res.ok) {
+      throw new Error(`GitHub API hatası: ${res.status}`);
+    }
+
+    const data = await res.json();
+    const validArtifacts = (data.artifacts || []).filter(a => !a.expired);
+    const targetArtifact =
+      validArtifacts.find(a => /Final_Master_Makale_Paketi/i.test(a.name)) ||
+      validArtifacts[0];
+
+    if (!targetArtifact) {
+      alert("İndirilebilir güncel bir ZIP paketi bulunamadı.");
       return;
     }
+
+    if (typeof speakTurkish === 'function') {
+      speakTurkish(`${targetArtifact.name} ZIP dosyası indiriliyor hocam.`);
+    }
+
+    const dlRes = await fetch(targetArtifact.archive_download_url, {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json'
+      }
+    });
+
+    if (!dlRes.ok) {
+      throw new Error(`Artefakt indirme hatası: ${dlRes.status}`);
+    }
+
+    const blob = await dlRes.blob();
+    const url = URL.createObjectURL(blob);
+    const fileName = targetArtifact.name.toLowerCase().endsWith('.zip')
+      ? targetArtifact.name
+      : `${targetArtifact.name}.zip`;
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  } catch (err) {
+    console.error("ZIP indirme hatası:", err);
+    alert(`ZIP indirilemedi: ${err.message}`);
   }
+}
   window.location.href = '/api/download_latest_zip';
 }
 
