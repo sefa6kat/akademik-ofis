@@ -5,17 +5,17 @@
   "review_round": 6,
   "total_review_rounds": 10,
   "rigor_score": 62,
-  "active_agent": "hakem",
-  "handoff_from": "yazar",
-  "handoff_to": "hakem",
-  "speech_text_tr": "İzole Hakem Penceresi 6 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor.",
+  "active_agent": "kalibrator",
+  "handoff_from": "hakem",
+  "handoff_to": "kalibrator",
+  "speech_text_tr": "6. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum.",
   "selected_journal": "Science of the Total Environment",
   "verified_doi_count": 32,
   "calibrated_columns": 0,
   "figures_ready": 5,
   "master_zip_path": "",
   "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47665407318",
-  "updated_at_utc": "2026-12-06T15:36:48.840524+00:00",
+  "updated_at_utc": "2026-12-06T15:37:15.841445+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -205,6 +205,13 @@
       "agent_id": "hakem",
       "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
       "message": "İzole Hakem Penceresi 6 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
+    },
+    {
+      "time": "15:37:15",
+      "stage": 6,
+      "agent_id": "kalibrator",
+      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
+      "message": "6. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum."
     }
   ]
 }
