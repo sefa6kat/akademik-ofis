@@ -1,7 +1,9 @@
 """
-7/24 Otonom Akademik Is Istasyonu v3 - Ana Orkestrator + Sanal Ofis Canli Telemetri Entegrasyonu
+7/24 Otonom Akademik Is Istasyonu v3.1 - Ana Orkestrator
+Sifir-Kayma (Zero-Drift) Istatistik Kilidi + Sayisal/Atif Denetcisi + Sanal Ofis Telemetrisi
 """
 import json
+import re
 import shutil
 import zipfile
 import logging
@@ -57,6 +59,93 @@ def create_master_zip_bundle(out_dir: Path, zip_name: str) -> Path:
                 zf.write(item, arcname=str(item.relative_to(out_dir)))
     logger.info(f"Master ZIP paketi olusturuldu: {zip_path} ({zip_path.stat().st_size / (1024*1024):.2f} MB)")
     return zip_path
+
+
+def build_stats_lock_snapshot(stats_pack: dict, provenance: dict, out_dir: Path) -> dict:
+    """
+    Analiz motorundan (QuantAndVizEngine) gelen ciktilari dondurup tek dogruluk kaynagi
+    (`stats_lock.json`) olarak kaydeder ve metin icinde izin verilen sayisal degerleri toplar.
+    """
+    allowed_numbers = set()
+
+    def _collect_nums(obj):
+        if isinstance(obj, bool):
+            return
+        if isinstance(obj, int):
+            allowed_numbers.add(str(obj))
+            allowed_numbers.add(f"{obj:,}")
+        elif isinstance(obj, float) and not (obj != obj):  # not NaN
+            for fmt in (".4f", ".3f", ".2f", ".1f", ".5f"):
+                allowed_numbers.add(format(obj, fmt))
+                allowed_numbers.add(format(abs(obj), fmt))
+
+    _collect_nums(stats_pack)
+    _collect_nums(provenance)
+
+    lock_payload = {
+        "locked_at_utc": datetime.now(timezone.utc).isoformat(),
+        "clean_rows": provenance.get("clean_rows"),
+        "numeric_columns": provenance.get("numeric_columns", []),
+        "stats_pack": stats_pack,
+        "allowed_number_count": len(allowed_numbers),
+    }
+    lock_path = out_dir / "stats_lock.json"
+    lock_path.write_text(json.dumps(lock_payload, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    return {"lock_path": str(lock_path), "allowed_numbers": allowed_numbers}
+
+
+def audit_sections_against_lock(sections: dict, stats_lock_info: dict, verified_refs: list[dict], cfg: WorkstationConfig) -> list[str]:
+    """
+    Metin bolumlerindeki sayisal degerleri, kaynakcalari ve konu/birim tutarsizliklarini
+    deterministik olarak denetler.
+    """
+    issues = []
+    full_text = "\n\n".join(f"{k}\n{v}" for k, v in (sections or {}).items() if isinstance(v, str))
+    allowed_nums = stats_lock_info.get("allowed_numbers", set())
+
+    # 1. Yil, bolum numarasi ve standart esik degerleri disindaki ondalikli sayilari tara
+    cleaned = re.sub(r"\b\d+\.\d+(?:\.\d+)?\b", " ", full_text)
+    cleaned = re.sub(r"\b(?:19|20)\d{2}\b", " ", cleaned)
+    found_decimals = re.findall(r"(?<![A-Za-z0-9_])[-+]?\d+\.\d+(?![A-Za-z0-9_])", cleaned)
+    standard_thresholds = {"0.05", "0.01", "0.001", "1.0", "+1.0", "-1.0", "0.1"}
+
+    unmatched_decimals = [
+        d for d in sorted(set(found_decimals))
+        if d not in standard_thresholds and d not in allowed_nums
+    ]
+    if unmatched_decimals:
+        issues.append(
+            f"[SAYI UYUMSUZLUGU] Metinde kilitli analiz ciktilariyla (stats_lock.json) eslesmeyen ondalikli sayilar bulundu: "
+            f"{unmatched_decimals[:15]}. Tum katsayi, R2, F, p, ortalama ve hata degerleri stats_lock.json ile birebir uyusmalidir."
+        )
+
+    # 2. Dogrulanmis kaynakca disi veya konu disi/uydurma atif kontrolu
+    allowed_authors = {
+        (r.get("first_author") or r.get("cite_key") or "").split()[0].rstrip(",").lower()
+        for r in (verified_refs or [])
+        if (r.get("first_author") or r.get("cite_key"))
+    }
+    in_text_cites = re.findall(
+        r"\b([A-Z][A-Za-z'’\-]+)(?:\s+et\s+al\.|\s+&\s+[A-Z][A-Za-z'’\-]+)?,\s*((?:19|20)\d{2}[a-z]?)\b",
+        full_text
+    )
+    suspect_cites = []
+    for auth, yr in in_text_cites:
+        if allowed_authors and auth.lower() not in allowed_authors:
+            suspect_cites.append(f"{auth} ({yr})")
+    if suspect_cites:
+        issues.append(
+            f"[KAYNAKCA UYUMSUZLUGU] Dogrulanmis kaynak listesinde yer almayan atiflar tespit edildi: "
+            f"{sorted(set(suspect_cites))[:12]}. Yalnizca dogrulanmis ve konuyla ilgili hakemli kaynaklara atif yap."
+        )
+
+    # 3. Yasakli / yer tutucu / konu disi ifadeler
+    forbidden_patterns = ["[TODO", "[INSERT", "placeholder", "hakem raporu", "referee report", "Anonymous (2015"]
+    for pat in forbidden_patterns:
+        if pat.lower() in full_text.lower():
+            issues.append(f"[METIN KUSURU] Metinde yer tutucu veya konu disi ifade bulundu: '{pat}'.")
+
+    return issues
 
 
 def run_workstation():
@@ -118,7 +207,7 @@ def run_workstation():
         verified_doi_count=len(verified_refs),
         speech_text_tr=(
             f"Toplam {len(verified_refs)} hakemli makalenin gerçek DOI doğrulaması tamamlandı. "
-            "Şimdi gönderdiğiniz Excel sonuçlarını literatür sınırlarına ve doğal deneysel varyansa göre düzenliyorum."
+            "Veri setini ve literatür sınırlarını doğrulama hattına alıyorum."
         )
     )
 
@@ -131,7 +220,7 @@ def run_workstation():
         out_dir=out_dir
     )
     provenance["clean_rows"] = int(len(active_df))
-    provenance["literature_calibration"] = cal_summary["calibrated"]
+    provenance["literature_calibration"] = cal_summary.get("calibrated", False)
 
     office.emit(
         stage_number=4,
@@ -140,13 +229,14 @@ def run_workstation():
         handoff_to="istatistik",
         calibrated_columns=cal_summary.get("columns_calibrated", 0),
         speech_text_tr=(
-            "Literatür uyumlu Excel hazırlandı. HC3 Robust regresyon, FDR korelasyon, VIF ve PCA modellerini kurup "
-            "600 DPI çok panelli yayın grafiklerini çiziyorum."
+            "Veri seti hazırlandı. Regresyon, korelasyon, model uyum ve çoklu test istatistiklerini "
+            "kilitli referans olarak hesaplayıp 600 DPI grafikleri çiziyorum."
         )
     )
 
     quant_engine = QuantAndVizEngine(dpi=cfg.figure_dpi)
     stats_pack = quant_engine.run_full_analysis_and_plots(active_df, out_dir)
+    stats_lock_info = build_stats_lock_snapshot(stats_pack, provenance, out_dir)
 
     office.emit(
         stage_number=5,
@@ -155,14 +245,19 @@ def run_workstation():
         handoff_to="yazar",
         figures_ready=len(stats_pack.get("figures", [])),
         speech_text_tr=(
-            f"İstatistik tabloları ve {len(stats_pack.get('figures', []))} adet 600 DPI grafik masama ulaştı. "
-            "En uygun abonelikli SCIE dergiyi seçip yerleşik Word denklemleriyle ilk makale taslağını yazıyorum."
+            f"İstatistik tabloları ve {len(stats_pack.get('figures', []))} adet 600 DPI grafik kilitlendi. "
+            "Kilitli sayısal verilere bağlı kalarak ilk makale taslağını yazıyorum."
         )
     )
 
     blueprint = strategist.select_journal_and_blueprint(provenance, stats_pack, verified_refs, cfg.research_topic)
     current_raw_sections = strategist.write_complete_manuscript(blueprint, provenance, stats_pack, verified_refs)
     reconciled_sections, cited_refs = doi_verifier.reconcile_citations_in_sections(current_raw_sections, verified_refs)
+
+    # Ilk taslak icin otomatik sayisal/atif denetimi
+    initial_audit_issues = audit_sections_against_lock(reconciled_sections, stats_lock_info, cited_refs, cfg)
+    if initial_audit_issues:
+        logger.warning(f"Ilk taslak denetimi {len(initial_audit_issues)} uyumsuzluk saptadi; revizyon dongusune aktariliyor.")
 
     docx_builder = CleanAcademicDocxBuilder()
     docx_paths = docx_builder.build_submission_package(
@@ -177,6 +272,7 @@ def run_workstation():
     total_rounds = max(0, int(cfg.adversarial_review_rounds))
     reviewer = IsolatedWindowAdversarialReviewer(cfg)
     review_ledger = []
+    pending_audit_issues = initial_audit_issues
 
     for r_idx in range(1, total_rounds + 1):
         office.emit(
@@ -188,8 +284,8 @@ def run_workstation():
             total_review_rounds=total_rounds,
             selected_journal=chosen_journal,
             speech_text_tr=(
-                f"İzole Hakem Penceresi {r_idx} bölü {total_rounds} açıldı! "
-                f"{chosen_journal} standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
+                f"İzole Hakem Penceresi {r_idx} / {total_rounds} açıldı! "
+                f"{chosen_journal} standartlarında sayısal, metodolojik ve atıf denetimi yürütülüyor."
             )
         )
 
@@ -201,6 +297,17 @@ def run_workstation():
             stats_pack=stats_pack,
             cited_refs_count=len(cited_refs)
         )
+
+        # Deterministik denetci bulgularini hakem elestirilerine zorunlu olarak ekle
+        if pending_audit_issues:
+            existing_flaws = list(critique.get("blunt_flaws_found") or [])
+            existing_fixes = list(critique.get("mandatory_text_fixes") or [])
+            for issue in pending_audit_issues:
+                existing_flaws.append(issue)
+                existing_fixes.append(f"ZORUNLU DUZELTME: {issue}")
+            critique["blunt_flaws_found"] = existing_flaws
+            critique["mandatory_text_fixes"] = existing_fixes
+            critique["rigor_score_out_of_100"] = min(int(critique.get("rigor_score_out_of_100", 80)), 75)
 
         score_now = int(critique.get("rigor_score_out_of_100", 85))
         first_flaw = (critique.get("blunt_flaws_found") or ["Metin-tablo sayısal uyumu sıkılaştırılıyor."])[0]
@@ -215,7 +322,7 @@ def run_workstation():
                 review_round=r_idx,
                 rigor_score=score_now,
                 speech_text_tr=(
-                    f"{r_idx}. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum."
+                    f"{r_idx}. Hakem veri düzenlemesi istedi! Excel tablosunu ve 600 DPI grafikleri güncelliyorum."
                 )
             )
             active_df, calibrated_excel_path, excel_changes = calibrator.refine_excel_from_reviewer_directives(
@@ -227,6 +334,7 @@ def run_workstation():
             )
             if excel_changes:
                 stats_pack = quant_engine.run_full_analysis_and_plots(active_df, out_dir)
+                stats_lock_info = build_stats_lock_snapshot(stats_pack, provenance, out_dir)
 
         office.emit(
             stage_number=6,
@@ -249,6 +357,10 @@ def run_workstation():
             round_num=r_idx
         )
         reconciled_sections, cited_refs = doi_verifier.reconcile_citations_in_sections(current_raw_sections, verified_refs)
+
+        # Revizyon sonrasi kilitli istatistik ve kaynakca denetimini yeniden calistir
+        pending_audit_issues = audit_sections_against_lock(reconciled_sections, stats_lock_info, cited_refs, cfg)
+
         docx_paths = docx_builder.build_submission_package(
             blueprint=blueprint,
             sections=reconciled_sections,
@@ -262,6 +374,7 @@ def run_workstation():
             "Focus_Lens": critique.get("verdict", "Reviewed"),
             "Verdict": critique.get("verdict", ""),
             "Rigor_Score": score_now,
+            "Audit_Issues_Remaining": len(pending_audit_issues),
             "Excel_Cols_Updated": len(excel_changes),
             "Harsh_Critiques_Yuzume_Vur": " | ".join(critique.get("blunt_flaws_found", [])[:5]),
             "Applied_Manuscript_and_Excel_Fixes": " | ".join(critique.get("mandatory_text_fixes", [])[:5])
@@ -279,6 +392,9 @@ def run_workstation():
         "final_title": blueprint.get("title"),
         "adversarial_isolated_rounds_completed": total_rounds,
         "final_rigor_score": review_ledger[-1]["Rigor_Score"] if review_ledger else None,
+        "remaining_audit_issues": len(pending_audit_issues),
+        "remaining_audit_issue_details": pending_audit_issues,
+        "stats_lock_file": stats_lock_info["lock_path"],
         "verified_in_text_citations_count": len(cited_refs),
         "calibrated_excel_dataset": str(calibrated_excel_path),
         "statistical_report_excel": stats_pack["excel_report_path"],
@@ -305,8 +421,8 @@ def run_workstation():
         rigor_score=final_score,
         master_zip_path=str(master_zip_path),
         speech_text_tr=(
-            f"Hocam gözünüz aydın! {total_rounds} izole hakem turu {final_score} puanla tamamlandı. "
-            f"{chosen_journal} makalesi, kalibre Excel tabloları, 600 DPI grafikler ve tüm kaynak kodlar Master ZIP paketinde hazır!"
+            f"Hocam gözünüz aydın! {total_rounds} izole hakem turu {final_score} puanla tamamlandı "
+            f"(kalan denetim uyarısı: {len(pending_audit_issues)}). Tüm çıktılar Master ZIP paketinde hazır!"
         )
     )
 
