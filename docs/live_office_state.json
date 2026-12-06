@@ -2,20 +2,20 @@
   "status": "running",
   "stage_number": 6,
   "total_stages": 7,
-  "review_round": 7,
+  "review_round": 8,
   "total_review_rounds": 10,
   "rigor_score": 74,
-  "active_agent": "yazar",
-  "handoff_from": "hakem",
-  "handoff_to": "yazar",
-  "speech_text_tr": "7. Tur hakem puanı 74. Eleştiri: Figure captions throughout the manuscript (Figures 1 through 4) completely lack self-sufficiency, omitting exp... Word makalesini ve tabloları güncelliyorum.",
+  "active_agent": "hakem",
+  "handoff_from": "yazar",
+  "handoff_to": "hakem",
+  "speech_text_tr": "İzole Hakem Penceresi 8 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor.",
   "selected_journal": "Science of the Total Environment",
   "verified_doi_count": 32,
   "calibrated_columns": 0,
   "figures_ready": 5,
   "master_zip_path": "",
   "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47665407318",
-  "updated_at_utc": "2026-12-06T15:39:41.941998+00:00",
+  "updated_at_utc": "2026-12-06T15:40:42.327262+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -233,6 +233,13 @@
       "agent_id": "yazar",
       "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
       "message": "7. Tur hakem puanı 74. Eleştiri: Figure captions throughout the manuscript (Figures 1 through 4) completely lack self-sufficiency, omitting exp... Word makalesini ve tabloları güncelliyorum."
+    },
+    {
+      "time": "15:40:42",
+      "stage": 6,
+      "agent_id": "hakem",
+      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
+      "message": "İzole Hakem Penceresi 8 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
     }
   ]
 }
