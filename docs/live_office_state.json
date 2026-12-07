@@ -5,17 +5,17 @@
   "review_round": 4,
   "total_review_rounds": 10,
   "rigor_score": 42,
-  "active_agent": "kalibrator",
+  "active_agent": "yazar",
   "handoff_from": "hakem",
-  "handoff_to": "kalibrator",
-  "speech_text_tr": "4. Hakem veri düzenlemesi istedi! Excel tablosunu ve 600 DPI grafikleri güncelliyorum.",
+  "handoff_to": "yazar",
+  "speech_text_tr": "4. Tur hakem puanı 42. Eleştiri: Methodological inversion and severe confusion of dependent versus independent variables: The manuscript and re... Word makalesini ve tabloları güncelliyorum.",
   "selected_journal": "Journal of Hydrology",
   "verified_doi_count": 32,
   "calibrated_columns": 0,
   "figures_ready": 4,
   "master_zip_path": "",
   "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47775282414",
-  "updated_at_utc": "2026-12-07T09:23:07.413193+00:00",
+  "updated_at_utc": "2026-12-07T09:23:15.509310+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -177,6 +177,13 @@
       "agent_id": "kalibrator",
       "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
       "message": "4. Hakem veri düzenlemesi istedi! Excel tablosunu ve 600 DPI grafikleri güncelliyorum."
+    },
+    {
+      "time": "09:23:15",
+      "stage": 6,
+      "agent_id": "yazar",
+      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
+      "message": "4. Tur hakem puanı 42. Eleştiri: Methodological inversion and severe confusion of dependent versus independent variables: The manuscript and re... Word makalesini ve tabloları güncelliyorum."
     }
   ]
 }
