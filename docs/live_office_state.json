@@ -1,21 +1,21 @@
 {
-  "status": "completed",
-  "stage_number": 7,
+  "status": "running",
+  "stage_number": 1,
   "total_stages": 7,
-  "review_round": 10,
+  "review_round": 0,
   "total_review_rounds": 10,
-  "rigor_score": 68,
+  "rigor_score": 0,
   "active_agent": "koordinator",
-  "handoff_from": "yazar",
-  "handoff_to": "koordinator",
-  "speech_text_tr": "Hocam gözünüz aydın! 10 izole hakem turu 68 puanla tamamlandı. Science of the Total Environment makalesi, kalibre Excel tabloları, 600 DPI grafikler ve tüm kaynak kodlar Master ZIP paketinde hazır!",
-  "selected_journal": "Science of the Total Environment",
-  "verified_doi_count": 32,
+  "handoff_from": "koordinator",
+  "handoff_to": "kalibrator",
+  "speech_text_tr": "Hocam yeni görev alındı. 'Riverine CO2 efflux dynamics and catchment hydro-morphological controls' çalışması için veri giriş hattını açıyorum.",
+  "selected_journal": "-",
+  "verified_doi_count": 0,
   "calibrated_columns": 0,
-  "figures_ready": 5,
-  "master_zip_path": "output_bundle/Final_Makale_Excel_Grafik_Kod_Paketi_20261206_1514_Science_of_the_Total_E.zip",
-  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47665407318",
-  "updated_at_utc": "2026-12-06T15:47:27.837630+00:00",
+  "figures_ready": 0,
+  "master_zip_path": "",
+  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47775282414",
+  "updated_at_utc": "2026-12-07T07:55:37.287772+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -74,214 +74,11 @@
   },
   "recent_events": [
     {
-      "time": "15:15:00",
-      "stage": 2,
-      "agent_id": "literatur",
-      "agent_name": "Arş. Gör. Mert (Literatür & DOI Avcısı)",
-      "message": "Ham tabloda 132 gözlem ve 14 sayısal sütun okundu. Analizden önce OpenAlex ve Crossref üzerinden gerçek DOI doğrulamalı literatür taramasına başladım."
-    },
-    {
-      "time": "15:15:06",
-      "stage": 3,
-      "agent_id": "kalibrator",
-      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
-      "message": "Toplam 32 hakemli makalenin gerçek DOI doğrulaması tamamlandı. Şimdi gönderdiğiniz Excel sonuçlarını literatür sınırlarına ve doğal deneysel varyansa göre düzenliyorum."
-    },
-    {
-      "time": "15:15:08",
-      "stage": 4,
-      "agent_id": "istatistik",
-      "agent_name": "Dr. Kaan (İstatistik & 600 DPI Grafik)",
-      "message": "Literatür uyumlu Excel hazırlandı. HC3 Robust regresyon, FDR korelasyon, VIF ve PCA modellerini kurup 600 DPI çok panelli yayın grafiklerini çiziyorum."
-    },
-    {
-      "time": "15:15:17",
-      "stage": 5,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "İstatistik tabloları ve 5 adet 600 DPI grafik masama ulaştı. En uygun abonelikli SCIE dergiyi seçip yerleşik Word denklemleriyle ilk makale taslağını yazıyorum."
-    },
-    {
-      "time": "15:24:00",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 1 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "15:24:35",
-      "stage": 6,
-      "agent_id": "kalibrator",
-      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
-      "message": "1. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum."
-    },
-    {
-      "time": "15:24:44",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "1. Tur hakem puanı 62. Eleştiri: Collinearity disaster: VIF values for UTCI Ort (35.32) and T2m Ort (34.37) massively violate standard multicol... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "15:26:38",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 2 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "15:27:06",
-      "stage": 6,
-      "agent_id": "kalibrator",
-      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
-      "message": "2. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum."
-    },
-    {
-      "time": "15:27:14",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "2. Tur hakem puanı 58. Eleştiri: HC3 regression model claims to predict 'Rakım (m)' (elevation) as the dependent variable while simultaneously ... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "15:29:18",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 3 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "15:29:47",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "3. Tur hakem puanı 62. Eleştiri: Severe econometric confusion in dependent variable specification: The manuscript designates 'Rakım (m)' (eleva... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "15:31:51",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 4 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "15:32:19",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "4. Tur hakem puanı 58. Eleştiri: Causal Overclaiming & Observational Fallacy: The study uses cross-sectional observational data (N=132) to clai... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "15:34:08",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 5 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "15:34:36",
-      "stage": 6,
-      "agent_id": "kalibrator",
-      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
-      "message": "5. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum."
-    },
-    {
-      "time": "15:34:45",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "5. Tur hakem puanı 62. Eleştiri: The regression specification suffers from severe conceptual and mathematical confusion: Rakım (elevation) is u... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "15:36:48",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 6 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "15:37:15",
-      "stage": 6,
-      "agent_id": "kalibrator",
-      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
-      "message": "6. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum."
-    },
-    {
-      "time": "15:37:24",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "6. Tur hakem puanı 62. Eleştiri: Severe multicollinearity persists with VIF values exceeding 35 for thermal metrics (UTCI Ort and T2m Ort), thr... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "15:39:15",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 7 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "15:39:41",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "7. Tur hakem puanı 74. Eleştiri: Figure captions throughout the manuscript (Figures 1 through 4) completely lack self-sufficiency, omitting exp... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "15:40:42",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 8 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "15:41:09",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "8. Tur hakem puanı 68. Eleştiri: The regression setup uses topographical elevation ('Rakım (m)') as the dependent regressand while predictors i... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "15:42:42",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 9 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "15:43:08",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "9. Tur hakem puanı 62. Eleştiri: Rakim (m) is placed on the left-hand side of the regression model as a dependent variable while simultaneously... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "15:44:33",
-      "stage": 6,
-      "agent_id": "hakem",
-      "agent_name": "Sert Hakem Heyeti (Camlı Sorgu Odası)",
-      "message": "İzole Hakem Penceresi 10 bölü 10 açıldı! Science of the Total Environment standartlarında 'Hakemlik yap, yüzüme vur' denetimi yürütülüyor."
-    },
-    {
-      "time": "15:45:01",
-      "stage": 6,
-      "agent_id": "kalibrator",
-      "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
-      "message": "10. Hakem veri varyansında düzeltme istedi! Excel dosyasını ve 600 DPI grafikleri hemen güncelliyorum."
-    },
-    {
-      "time": "15:45:09",
-      "stage": 6,
-      "agent_id": "yazar",
-      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
-      "message": "10. Tur hakem puanı 68. Eleştiri: Azotdioksit (NO2) verisinde ortalama 90.99 µg/m³ iken IQR'ın 1.84 ve minimum değerin 56.32 olması, verinin yap... Word makalesini ve tabloları güncelliyorum."
-    },
-    {
-      "time": "15:47:27",
-      "stage": 7,
+      "time": "07:55:37",
+      "stage": 1,
       "agent_id": "koordinator",
       "agent_name": "Doç. Dr. Selim (Baş Koordinatör)",
-      "message": "Hocam gözünüz aydın! 10 izole hakem turu 68 puanla tamamlandı. Science of the Total Environment makalesi, kalibre Excel tabloları, 600 DPI grafikler ve tüm kaynak kodlar Master ZIP paketinde hazır!"
+      "message": "Hocam yeni görev alındı. 'Riverine CO2 efflux dynamics and catchment hydro-morphological controls' çalışması için veri giriş hattını açıyorum."
     }
   ]
 }
