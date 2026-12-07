@@ -1,21 +1,21 @@
 {
   "status": "running",
-  "stage_number": 4,
+  "stage_number": 5,
   "total_stages": 7,
   "review_round": 0,
   "total_review_rounds": 10,
   "rigor_score": 0,
-  "active_agent": "istatistik",
-  "handoff_from": "kalibrator",
-  "handoff_to": "istatistik",
-  "speech_text_tr": "Veri seti hazırlandı. Regresyon, korelasyon, model uyum ve çoklu test istatistiklerini kilitli referans olarak hesaplayıp 600 DPI grafikleri çiziyorum.",
+  "active_agent": "yazar",
+  "handoff_from": "istatistik",
+  "handoff_to": "yazar",
+  "speech_text_tr": "İstatistik tabloları ve 4 adet 600 DPI grafik kilitlendi. Kilitli sayısal verilere bağlı kalarak ilk makale taslağını yazıyorum.",
   "selected_journal": "-",
   "verified_doi_count": 32,
   "calibrated_columns": 0,
-  "figures_ready": 0,
+  "figures_ready": 4,
   "master_zip_path": "",
   "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47775282414",
-  "updated_at_utc": "2026-12-07T07:55:48.219761+00:00",
+  "updated_at_utc": "2026-12-07T07:55:56.411813+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -100,6 +100,13 @@
       "agent_id": "istatistik",
       "agent_name": "Dr. Kaan (İstatistik & 600 DPI Grafik)",
       "message": "Veri seti hazırlandı. Regresyon, korelasyon, model uyum ve çoklu test istatistiklerini kilitli referans olarak hesaplayıp 600 DPI grafikleri çiziyorum."
+    },
+    {
+      "time": "07:55:56",
+      "stage": 5,
+      "agent_id": "yazar",
+      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
+      "message": "İstatistik tabloları ve 4 adet 600 DPI grafik kilitlendi. Kilitli sayısal verilere bağlı kalarak ilk makale taslağını yazıyorum."
     }
   ]
 }
