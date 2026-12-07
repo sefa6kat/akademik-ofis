@@ -1,0 +1,104 @@
+name: Academic Workstation - Master Router (13-Module vs v3.1)
+
+on:
+  workflow_dispatch:
+    inputs:
+      workflow_mode:
+        description: 'Hangi Akisi Calistirmak Istiyorsunuz?'
+        type: choice
+        required: true
+        default: '1_Yeni_13_Modullu_Evrensel_Sistem'
+        options:
+          - '1_Yeni_13_Modullu_Evrensel_Sistem'
+          - '2_Eski_Cok_Turlu_Hakem_Sistemi_v3_1'
+      project_or_input:
+        description: '13-Modul icin Proje Adi (orn: gol_calismasi) VEYA v3.1 icin Dosya Yolu'
+        required: true
+        default: 'gol_calismasi'
+      excel_path:
+        description: '[13-Modul] Excel Dosya Yolu (00_Girdi/veri.xlsx veya data_input/...)'
+        required: true
+        default: '00_Girdi/veri.xlsx'
+      target_journal_or_tier:
+        description: '[13-Modul] Hedef Dergi VEYA [v3.1] Dergi Hedefi'
+        required: true
+        default: 'Computers and Electronics in Agriculture'
+      language:
+        description: 'Makale Dili'
+        type: choice
+        required: true
+        default: 'English'
+        options:
+          - 'English'
+          - 'Turkish'
+      section_mode:
+        description: '[13-Modul] Results & Discussion Yapisi'
+        type: choice
+        required: true
+        default: 'combined'
+        options:
+          - 'combined'
+          - 'separate'
+      start_module_or_rounds:
+        description: '[13-Modul] Baslangic Modulu (1-13) VEYA [v3.1] Hakem Tur Sayisi (orn: 10)'
+        required: true
+        default: '1'
+      end_module:
+        description: '[13-Modul] Bitis Modulu (1-13)'
+        required: true
+        default: '1'
+
+jobs:
+  route_and_execute:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run Selected Flow (13-Module or v3.1)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.workflow_mode }}" = "1_Yeni_13_Modullu_Evrensel_Sistem" ]; then
+            echo ">>> Akis 1 Secildi: Yeni 13 Modullu Evrensel Sistem"
+            python main_orchestrator.py \
+              --project "${{ github.event.inputs.project_or_input }}" \
+              --excel "${{ github.event.inputs.excel_path }}" \
+              --journal "${{ github.event.inputs.target_journal_or_tier }}" \
+              --language "${{ github.event.inputs.language }}" \
+              --section_mode "${{ github.event.inputs.section_mode }}" \
+              --start_module ${{ github.event.inputs.start_module_or_rounds }} \
+              --end_module ${{ github.event.inputs.end_module }}
+          else
+            echo ">>> Akis 2 Secildi: Eski Cok Turlu Hakemli Sistem (v3.1)"
+            if [ -f "main_orchestrator_v3_1.py" ]; then
+              python main_orchestrator_v3_1.py \
+                --input "${{ github.event.inputs.project_or_input }}" \
+                --rounds ${{ github.event.inputs.start_module_or_rounds }} \
+                --lang "${{ github.event.inputs.language }}" \
+                --tier "${{ github.event.inputs.target_journal_or_tier }}"
+            else
+              echo "v3.1 orkestrator dosyasi (main_orchestrator_v3_1.py) depo kokunde aranacak."
+              ls -la
+            fi
+          fi
+
+      - name: Upload Artifact ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: akademik-ofis-${{ github.event.inputs.project_or_input }}-cikti
+          path: |
+            projeler/
+            outputs/
+            *.docx
+            *.xlsx
+          if-no-files-found: warn
