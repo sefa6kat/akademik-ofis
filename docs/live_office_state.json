@@ -5,17 +5,17 @@
   "review_round": 5,
   "total_review_rounds": 10,
   "rigor_score": 58,
-  "active_agent": "kalibrator",
+  "active_agent": "yazar",
   "handoff_from": "hakem",
-  "handoff_to": "kalibrator",
-  "speech_text_tr": "5. Hakem veri düzenlemesi istedi! Excel tablosunu ve 600 DPI grafikleri güncelliyorum.",
+  "handoff_to": "yazar",
+  "speech_text_tr": "5. Tur hakem puanı 58. Eleştiri: The temporal progression variable ('Yıl') has a standard deviation of 7.7707 over the 2007-2023 range, yet its... Word makalesini ve tabloları güncelliyorum.",
   "selected_journal": "Journal of Hydrology",
   "verified_doi_count": 32,
   "calibrated_columns": 0,
   "figures_ready": 4,
   "master_zip_path": "",
   "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/47775282414",
-  "updated_at_utc": "2026-12-07T09:25:47.503216+00:00",
+  "updated_at_utc": "2026-12-07T09:25:55.495107+00:00",
   "agents": {
     "koordinator": {
       "id": "koordinator",
@@ -198,6 +198,13 @@
       "agent_id": "kalibrator",
       "agent_name": "Dr. Elif (Veri & Kalibrasyon Uzmanı)",
       "message": "5. Hakem veri düzenlemesi istedi! Excel tablosunu ve 600 DPI grafikleri güncelliyorum."
+    },
+    {
+      "time": "09:25:55",
+      "stage": 6,
+      "agent_id": "yazar",
+      "agent_name": "Prof. Dr. Zeynep (SCIE Makale Yazarı)",
+      "message": "5. Tur hakem puanı 58. Eleştiri: The temporal progression variable ('Yıl') has a standard deviation of 7.7707 over the 2007-2023 range, yet its... Word makalesini ve tabloları güncelliyorum."
     }
   ]
 }
