@@ -5,6 +5,7 @@ from src.config import PipelineConfig
 
 def run_module_12(cfg: PipelineConfig):
     out_dir = cfg.module_dir(12)
+    os.makedirs(out_dir, exist_ok=True)
     zip_path = os.path.join(out_dir, "Modul_12_Tam_Islem_Arsivi.zip")
     tmp_zip_path = f"{zip_path}.tmp"
 
@@ -21,7 +22,7 @@ def run_module_12(cfg: PipelineConfig):
                     continue
                 for root, _, files in os.walk(m_dir):
                     for file in sorted(files):
-                        if file.endswith(".tmp"):
+                        if file.endswith((".tmp", ".tar", ".tar.gz")):
                             continue
                         full_p = os.path.join(root, file)
                         abs_full = os.path.abspath(full_p)
@@ -46,4 +47,7 @@ def run_module_12(cfg: PipelineConfig):
             except OSError:
                 pass
 
-    print(f"[OK] Modul 12 tamamlandi: {zip_path} ({added_files} dosya arsivlendi)")
+    if added_files == 0:
+        print(f"[UYARI] Modul 12 arsivine eklenecek dosya bulunamadi: {zip_path}")
+    else:
+        print(f"[OK] Modul 12 tamamlandi: {zip_path} ({added_files} dosya arsivlendi)")
