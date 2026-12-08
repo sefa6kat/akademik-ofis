@@ -1,5 +1,13 @@
 import argparse
+import hashlib
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
 import sys
+from pathlib import Path
+
 from src.config import PipelineConfig
 from src.core.llm_client import UniversalLLMClient
 from src.modules.mod_01_audit import run_module_01
@@ -17,6 +25,69 @@ from src.modules.mod_12_archive import run_module_12
 from src.modules.mod_13_bundle import run_module_13
 
 LLM_REQUIRED_MODULES = {1, 2, 3, 4, 5, 6, 7, 8, 11}
+_MEMORY_ENV_READY: dict[str, bool] = {}
+
+
+def _requirements_fingerprint(repo_root: str) -> str:
+    req_path = Path(repo_root) / "requirements.txt"
+    if not req_path.is_file():
+        return "no-requirements"
+    return hashlib.sha256(req_path.read_bytes()).hexdigest()[:16]
+
+
+def ensure_runtime_once(
+    repo_root: str,
+    required_python_modules: tuple[str, ...] = ("docx", "openpyxl", "pandas"),
+    check_r_ggplot: bool = True,
+    force_recheck: bool = False,
+) -> dict:
+    fp = _requirements_fingerprint(repo_root)
+    cache_key = f"{os.path.abspath(repo_root)}::{fp}::{int(check_r_ggplot)}"
+
+    if not force_recheck and _MEMORY_ENV_READY.get(cache_key) is True:
+        return {"cached": True, "memory_hit": True, "fingerprint": fp}
+
+    state_file = Path(repo_root) / ".runtime_env_ready.json"
+    if not force_recheck and state_file.is_file():
+        try:
+            saved = json.loads(state_file.read_text(encoding="utf-8"))
+            if saved.get("fingerprint") == fp and saved.get("ready") is True:
+                _MEMORY_ENV_READY[cache_key] = True
+                return {"cached": True, "memory_hit": False, "fingerprint": fp}
+        except Exception:
+            pass
+
+    missing_py = [m for m in required_python_modules if importlib.util.find_spec(m) is None]
+
+    r_available = shutil.which("Rscript") is not None
+    r_ggplot_ok = False
+    if check_r_ggplot and r_available:
+        try:
+            res = subprocess.run(
+                ["Rscript", "-e", "quit(status=ifelse(requireNamespace('ggplot2', quietly=TRUE), 0, 1))"],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            r_ggplot_ok = res.returncode == 0
+        except Exception:
+            r_ggplot_ok = False
+
+    summary = {
+        "ready": len(missing_py) == 0,
+        "fingerprint": fp,
+        "missing_python": missing_py,
+        "r_available": r_available,
+        "r_ggplot_ok": r_ggplot_ok,
+    }
+
+    try:
+        state_file.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    except OSError:
+        pass
+
+    _MEMORY_ENV_READY[cache_key] = summary["ready"]
+    return {"cached": False, "memory_hit": False, **summary}
 
 
 def _validate_module_range(start_mod: int, end_mod: int) -> None:
@@ -43,6 +114,7 @@ def main():
     parser.add_argument("--section_mode", default="combined", choices=["combined", "separate"])
     parser.add_argument("--start_module", type=int, default=1, help="Baslangic modulu (1-13)")
     parser.add_argument("--end_module", type=int, default=13, help="Bitis modulu (1-13)")
+    parser.add_argument("--recheck_env", action="store_true", help="Onbellek yerine ortami yeniden dogrula")
     args = parser.parse_args()
 
     _validate_module_range(args.start_module, args.end_module)
@@ -55,6 +127,16 @@ def main():
         language=args.language,
         section_mode=args.section_mode,
     )
+
+    env_info = ensure_runtime_once(
+        repo_root=cfg.repo_root,
+        check_r_ggplot=(2 in selected_modules),
+        force_recheck=args.recheck_env,
+    )
+    if env_info.get("cached"):
+        print("[ENV] Ortam ve R/Python hazirligi onbellekten alindi (tekrar sorulmayacak).")
+    elif env_info.get("missing_python"):
+        print(f"[UYARI] Eksik Python paketleri: {', '.join(env_info['missing_python'])}", file=sys.stderr)
 
     llm = _build_llm_client(cfg, selected_modules)
 
