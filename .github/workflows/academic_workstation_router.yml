@@ -1,26 +1,18 @@
-name: Academic Workstation - Master Router (13-Module vs v3.1)
+name: Academic Workstation - 13-Module Pipeline
 
 on:
   workflow_dispatch:
     inputs:
-      workflow_mode:
-        description: 'Hangi Akisi Calistirmak Istiyorsunuz?'
-        type: choice
-        required: true
-        default: '1_Yeni_13_Modullu_Evrensel_Sistem'
-        options:
-          - '1_Yeni_13_Modullu_Evrensel_Sistem'
-          - '2_Eski_Cok_Turlu_Hakem_Sistemi_v3_1'
       project_or_input:
-        description: '13-Modul icin Proje Adi (orn: gol_calismasi) VEYA v3.1 icin Dosya Yolu'
+        description: 'Proje Adi (orn: gol_calismasi)'
         required: true
         default: 'gol_calismasi'
       excel_path:
-        description: '[13-Modul] Excel Dosya Yolu (00_Girdi/veri.xlsx veya data_input/...)'
+        description: 'Excel Dosya Yolu (00_Girdi/veri.xlsx veya data_input/gol_veri.xlsx.xlsx)'
         required: true
-        default: '00_Girdi/veri.xlsx'
+        default: 'data_input/gol_veri.xlsx.xlsx'
       target_journal_or_tier:
-        description: '[13-Modul] Hedef Dergi VEYA [v3.1] Dergi Hedefi'
+        description: 'Hedef SCIE Dergi (orn: Computers and Electronics in Agriculture)'
         required: true
         default: 'Computers and Electronics in Agriculture'
       language:
@@ -32,7 +24,7 @@ on:
           - 'English'
           - 'Turkish'
       section_mode:
-        description: '[13-Modul] Results & Discussion Yapisi'
+        description: 'Results & Discussion Yapisi'
         type: choice
         required: true
         default: 'combined'
@@ -40,16 +32,16 @@ on:
           - 'combined'
           - 'separate'
       start_module_or_rounds:
-        description: '[13-Modul] Baslangic Modulu (1-13) VEYA [v3.1] Hakem Tur Sayisi (orn: 10)'
+        description: 'Baslangic Modulu (1-13)'
         required: true
         default: '1'
       end_module:
-        description: '[13-Modul] Bitis Modulu (1-13)'
+        description: 'Bitis Modulu (1-13)'
         required: true
         default: '13'
 
 jobs:
-  route_and_execute:
+  run_13_modules:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -108,11 +100,11 @@ jobs:
           state = {
               "status": "running",
               "active_agent": "koordinator",
-              "speech_text_tr": "Bulut is istasyonu baslatildi, moduller sirayla isleniyor.",
+              "speech_text_tr": "13 modullu hat baslatildi, moduller sirayla isleniyor.",
               "stage_number": int("${{ github.event.inputs.start_module_or_rounds }}" or "1"),
               "total_stages": 13,
               "review_round": 0,
-              "total_review_rounds": 10,
+              "total_review_rounds": 13,
               "verified_doi_count": 0,
               "selected_journal": "${{ github.event.inputs.target_journal_or_tier }}",
               "github_run_url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
@@ -120,7 +112,7 @@ jobs:
                   {
                       "time": now,
                       "agent_name": "Baş Koordinatör",
-                      "message": "Workflow baslatildi: ${{ github.event.inputs.project_or_input }} (${{ github.event.inputs.start_module_or_rounds }}-${{ github.event.inputs.end_module }})"
+                      "message": "13 modullu kosu baslatildi: ${{ github.event.inputs.project_or_input }} (${{ github.event.inputs.start_module_or_rounds }}-${{ github.event.inputs.end_module }})"
                   }
               ]
           }
@@ -128,35 +120,20 @@ jobs:
               json.dump(state, f, ensure_ascii=False, indent=2)
           '
 
-      - name: Run Selected Flow (13-Module or v3.1)
+      - name: Run 13-Module Pipeline
         id: run-pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           R_LIBS_USER: ~/R/library
         run: |
-          if [ "${{ github.event.inputs.workflow_mode }}" = "1_Yeni_13_Modullu_Evrensel_Sistem" ]; then
-            echo ">>> Akis 1 Secildi: Yeni 13 Modullu Evrensel Sistem"
-            python main_orchestrator.py \
-              --project "${{ github.event.inputs.project_or_input }}" \
-              --excel "${{ github.event.inputs.excel_path }}" \
-              --journal "${{ github.event.inputs.target_journal_or_tier }}" \
-              --language "${{ github.event.inputs.language }}" \
-              --section_mode "${{ github.event.inputs.section_mode }}" \
-              --start_module "${{ github.event.inputs.start_module_or_rounds }}" \
-              --end_module "${{ github.event.inputs.end_module }}"
-          else
-            echo ">>> Akis 2 Secildi: Eski Cok Turlu Hakemli Sistem (v3.1)"
-            if [ -f "main_orchestrator_v3_1.py" ]; then
-              python main_orchestrator_v3_1.py \
-                --input "${{ github.event.inputs.project_or_input }}" \
-                --rounds "${{ github.event.inputs.start_module_or_rounds }}" \
-                --lang "${{ github.event.inputs.language }}" \
-                --tier "${{ github.event.inputs.target_journal_or_tier }}"
-            else
-              echo "v3.1 orkestrator dosyasi (main_orchestrator_v3_1.py) depo kokunde bulunamadi."
-              exit 1
-            fi
-          fi
+          python main_orchestrator.py \
+            --project "${{ github.event.inputs.project_or_input }}" \
+            --excel "${{ github.event.inputs.excel_path }}" \
+            --journal "${{ github.event.inputs.target_journal_or_tier }}" \
+            --language "${{ github.event.inputs.language }}" \
+            --section_mode "${{ github.event.inputs.section_mode }}" \
+            --start_module "${{ github.event.inputs.start_module_or_rounds }}" \
+            --end_module "${{ github.event.inputs.end_module }}"
 
       - name: Scrub .tar files inside generated ZIPs and clean stray archives
         if: always()
@@ -198,7 +175,7 @@ jobs:
           now = datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M:%S")
           outcome = "${{ job.status }}"
           status_val = "completed" if outcome == "success" else "error"
-          msg_val = "13 modullu hat tamamlandi, yayin ZIP paketi hazir." if status_val == "completed" else "Workflow sirasinda hata olustu, loglari kontrol edin."
+          msg_val = "13 modullu hat tamamlandi, yayin ZIP paketi hazir." if status_val == "completed" else "13 modullu kosu sirasinda hata olustu, loglari kontrol edin."
           state_path = "docs/live_office_state.json"
           state = {}
           if os.path.isfile(state_path):
