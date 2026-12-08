@@ -1,4 +1,5 @@
 import argparse
+import sys
 from src.config import PipelineConfig
 from src.core.llm_client import UniversalLLMClient
 from src.modules.mod_01_audit import run_module_01
@@ -15,6 +16,24 @@ from src.modules.mod_11_polisher import run_module_11
 from src.modules.mod_12_archive import run_module_12
 from src.modules.mod_13_bundle import run_module_13
 
+LLM_REQUIRED_MODULES = {1, 2, 3, 4, 5, 6, 7, 8, 11}
+
+
+def _validate_module_range(start_mod: int, end_mod: int) -> None:
+    if not (1 <= start_mod <= 13) or not (1 <= end_mod <= 13):
+        raise ValueError(f"Modul numaralari 1 ile 13 arasinda olmalidir. Alinan: start={start_mod}, end={end_mod}")
+    if start_mod > end_mod:
+        raise ValueError(f"Baslangic modulu ({start_mod}), bitis modulunden ({end_mod}) buyuk olamaz.")
+
+
+def _build_llm_client(cfg: PipelineConfig, selected_modules: list[int]) -> UniversalLLMClient | None:
+    if not any(m in LLM_REQUIRED_MODULES for m in selected_modules):
+        return None
+    if not cfg.gemini_api_key:
+        print("[UYARI] GEMINI_API_KEY ortam degiskeni bos gorunuyor; LLM cagrilari basarisiz olabilir.", file=sys.stderr)
+    return UniversalLLMClient(api_key=cfg.gemini_api_key, model=cfg.gemini_model)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Evrensel 13 Modullu Akademik Makale Otomasyon Orkestratoru")
     parser.add_argument("--project", required=True, help="Proje klasor adi")
@@ -26,6 +45,9 @@ def main():
     parser.add_argument("--end_module", type=int, default=13, help="Bitis modulu (1-13)")
     args = parser.parse_args()
 
+    _validate_module_range(args.start_module, args.end_module)
+    selected_modules = list(range(args.start_module, args.end_module + 1))
+
     cfg = PipelineConfig(
         project_name=args.project,
         input_excel=args.excel,
@@ -34,8 +56,7 @@ def main():
         section_mode=args.section_mode,
     )
 
-    llm_needed = any(m in range(args.start_module, args.end_module + 1) for m in [1, 2, 3, 4, 5, 6, 7, 8, 11])
-    llm = UniversalLLMClient(cfg.gemini_api_key, cfg.gemini_model) if llm_needed else None
+    llm = _build_llm_client(cfg, selected_modules)
 
     runners = {
         1: lambda: run_module_01(cfg, llm),
@@ -53,9 +74,16 @@ def main():
         13: lambda: run_module_13(cfg),
     }
 
-    for m in range(args.start_module, args.end_module + 1):
+    for m in selected_modules:
         print(f"=== Calistiriliyor: Modul {m:02d} ===")
-        runners[m]()
+        try:
+            runners[m]()
+        except Exception as exc:
+            print(f"[HATA] Modul {m:02d} calistirilirken hata olustu: {exc}", file=sys.stderr)
+            raise
+
+    print(f"=== Tum secili moduller ({args.start_module:02d}-{args.end_module:02d}) basariyla tamamlandi ===")
+
 
 if __name__ == "__main__":
     main()
