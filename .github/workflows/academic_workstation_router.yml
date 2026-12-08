@@ -46,7 +46,7 @@ on:
       end_module:
         description: '[13-Modul] Bitis Modulu (1-13)'
         required: true
-        default: '1'
+        default: '13'
 
 jobs:
   route_and_execute:
@@ -59,6 +59,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Install Python dependencies
         run: |
@@ -76,14 +77,14 @@ jobs:
               --journal "${{ github.event.inputs.target_journal_or_tier }}" \
               --language "${{ github.event.inputs.language }}" \
               --section_mode "${{ github.event.inputs.section_mode }}" \
-              --start_module ${{ github.event.inputs.start_module_or_rounds }} \
-              --end_module ${{ github.event.inputs.end_module }}
+              --start_module "${{ github.event.inputs.start_module_or_rounds }}" \
+              --end_module "${{ github.event.inputs.end_module }}"
           else
             echo ">>> Akis 2 Secildi: Eski Cok Turlu Hakemli Sistem (v3.1)"
             if [ -f "main_orchestrator_v3_1.py" ]; then
               python main_orchestrator_v3_1.py \
                 --input "${{ github.event.inputs.project_or_input }}" \
-                --rounds ${{ github.event.inputs.start_module_or_rounds }} \
+                --rounds "${{ github.event.inputs.start_module_or_rounds }}" \
                 --lang "${{ github.event.inputs.language }}" \
                 --tier "${{ github.event.inputs.target_journal_or_tier }}"
             else
