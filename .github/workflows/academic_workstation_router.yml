@@ -158,10 +158,40 @@ jobs:
             fi
           fi
 
-      - name: Update live office state and clean stray .tar files
+      - name: Scrub .tar files inside generated ZIPs and clean stray archives
         if: always()
         run: |
-          find . -maxdepth 4 -name "*.tar" -type f -delete || true
+          find . -type f \( -name "*.tar" -o -name "*.tar.gz" -o -name "*.tgz" \) -delete || true
+          python -c '
+          import os, tempfile, zipfile
+
+          zip_candidates = [
+              "output_bundle/Modul_13_Yayin_Paketi.zip",
+              "projeler/${{ github.event.inputs.project_or_input }}/13_Modul_13_Yayin_Paketi/Modul_13_Yayin_Paketi.zip",
+              "projeler/${{ github.event.inputs.project_or_input }}/12_Modul_12_Arsiv/Modul_12_Tam_Islem_Arsivi.zip",
+          ]
+
+          for zpath in zip_candidates:
+              if not os.path.isfile(zpath):
+                  continue
+              tmp_fd, tmp_path = tempfile.mkstemp(suffix=".zip")
+              os.close(tmp_fd)
+              try:
+                  with zipfile.ZipFile(zpath, "r") as zin, zipfile.ZipFile(tmp_path, "w", compression=zipfile.ZIP_DEFLATED) as zout:
+                      for item in zin.infolist():
+                          low = item.filename.lower()
+                          if low.endswith((".tar", ".tar.gz", ".tgz", ".tmp")):
+                              continue
+                          zout.writestr(item, zin.read(item.filename))
+                  os.replace(tmp_path, zpath)
+              finally:
+                  if os.path.exists(tmp_path):
+                      os.remove(tmp_path)
+          '
+
+      - name: Update live office state
+        if: always()
+        run: |
           python -c '
           import datetime, json, os
           os.makedirs("docs", exist_ok=True)
