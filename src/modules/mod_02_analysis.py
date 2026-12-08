@@ -3,13 +3,15 @@ import json
 import os
 import shutil
 import subprocess
-import pandas as pd
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 from scipy import stats
+
 from src.config import PipelineConfig
-from src.core.llm_client import UniversalLLMClient
 from src.core.docx_utils import create_clean_docx
+from src.core.llm_client import UniversalLLMClient
 
 NON_OUTCOME_KEYWORDS = ("id", "year", "yıl", "yil", "no", "code", "kod", "replicate", "tekerrur", "tekerrür")
 
@@ -46,6 +48,24 @@ def _select_best_pair(df: pd.DataFrame, num_cols: list[str]) -> tuple[str, str]:
     return best_pair
 
 
+def _pick_best_sheet(xl: pd.ExcelFile) -> tuple[str, pd.DataFrame, list[str]]:
+    fallback_sheet = xl.sheet_names[0]
+    fallback_df = xl.parse(fallback_sheet)
+    best_sheet = fallback_sheet
+    best_df = fallback_df
+    best_num_cols: list[str] = []
+
+    for sname in xl.sheet_names:
+        cand_df = xl.parse(sname)
+        cand_num = [c for c in cand_df.columns if _is_analysis_numeric(cand_df[c], c)]
+        if len(cand_num) > len(best_num_cols):
+            best_sheet = sname
+            best_df = cand_df
+            best_num_cols = cand_num
+
+    return best_sheet, best_df, best_num_cols
+
+
 def run_module_02(cfg: PipelineConfig, llm: UniversalLLMClient):
     in_dir = cfg.module_dir(1)
     out_dir = cfg.module_dir(2)
@@ -57,10 +77,7 @@ def run_module_02(cfg: PipelineConfig, llm: UniversalLLMClient):
         schema = json.load(f)
 
     xl = pd.ExcelFile(clean_xlsx)
-    first_sheet = xl.sheet_names[0]
-    df = xl.parse(first_sheet)
-
-    num_cols = [c for c in df.columns if _is_analysis_numeric(df[c], c)]
+    first_sheet, df, num_cols = _pick_best_sheet(xl)
     cat_cols = [c for c in df.select_dtypes(exclude=[np.number]).columns if 2 <= df[c].nunique(dropna=True) <= 15]
 
     locked_stats = {
@@ -172,15 +189,26 @@ def run_module_02(cfg: PipelineConfig, llm: UniversalLLMClient):
             else:
                 print(f"[UYARI] Rscript grafik uretimi basarisiz ({r_script_path}): {res.stderr.strip()}")
 
-    # Istatistik tablolarini Excel olarak kaydet
+    # Istatistik tablolarini Excel olarak kaydet (en az bir gorunur sayfa garantili)
     stat_xlsx = os.path.join(out_dir, "Modul_02_Istatistik_Tablolari.xlsx")
     with pd.ExcelWriter(stat_xlsx, engine="openpyxl") as writer:
+        wrote_sheet = False
         if num_cols:
             df[num_cols].describe().T.to_excel(writer, sheet_name="Table_1_Descriptive")
+            wrote_sheet = True
         if len(num_cols) >= 2:
             df[num_cols].corr().to_excel(writer, sheet_name="Table_2_Correlations")
+            wrote_sheet = True
         if locked_stats["group_tests"]:
             pd.DataFrame(locked_stats["group_tests"]).to_excel(writer, sheet_name="Table_3_ANOVA", index=False)
+            wrote_sheet = True
+        if not wrote_sheet:
+            pd.DataFrame({
+                "Sheet": [first_sheet],
+                "Rows": [len(df)],
+                "Columns": [len(df.columns)],
+                "Note": ["Sayisal analiz sutunu tespit edilemedi; ham sutun ozeti kaydedildi."],
+            }).to_excel(writer, sheet_name="Summary_Info", index=False)
 
     # Kapsam ve Gap belirleme (LLM)
     scope_plan = llm.generate_json(
