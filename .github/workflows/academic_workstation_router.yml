@@ -51,6 +51,8 @@ on:
 jobs:
   route_and_execute:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -61,20 +63,76 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Setup R and ggplot2 packages
+      - name: Setup R
         uses: r-lib/actions/setup-r@v2
         with:
           r-version: '4.4.2'
 
-      - name: Install R and Python dependencies
+      - name: Cache Python and R packages
+        id: env-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/R/library
+          key: env-cache-v1-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            env-cache-v1-${{ runner.os }}-
+
+      - name: Install Python and R dependencies (skip if cached)
+        env:
+          R_LIBS_USER: ~/R/library
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          Rscript -e 'install.packages(c("ggplot2", "viridisLite"), repos="https://cloud.r-project.org")'
+          mkdir -p ~/R/library
+          if [ "${{ steps.env-cache.outputs.cache-hit }}" != "true" ]; then
+            python -m pip install --upgrade pip
+            if [ -f "requirements.txt" ]; then
+              pip install -r requirements.txt
+            fi
+          fi
+          Rscript -e '
+            .libPaths(c("~/R/library", .libPaths()))
+            pkgs <- c("ggplot2", "viridisLite")
+            missing_pkgs <- pkgs[!pkgs %in% installed.packages()[, "Package"]]
+            if (length(missing_pkgs) > 0) {
+              install.packages(missing_pkgs, lib="~/R/library", repos="https://cloud.r-project.org")
+            }
+          '
+
+      - name: Initialize live office state (running)
+        run: |
+          python -c '
+          import datetime, json, os
+          os.makedirs("docs", exist_ok=True)
+          now = datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M:%S")
+          state = {
+              "status": "running",
+              "active_agent": "koordinator",
+              "speech_text_tr": "Bulut is istasyonu baslatildi, moduller sirayla isleniyor.",
+              "stage_number": int("${{ github.event.inputs.start_module_or_rounds }}" or "1"),
+              "total_stages": 13,
+              "review_round": 0,
+              "total_review_rounds": 10,
+              "verified_doi_count": 0,
+              "selected_journal": "${{ github.event.inputs.target_journal_or_tier }}",
+              "github_run_url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
+              "recent_events": [
+                  {
+                      "time": now,
+                      "agent_name": "Baş Koordinatör",
+                      "message": "Workflow baslatildi: ${{ github.event.inputs.project_or_input }} (${{ github.event.inputs.start_module_or_rounds }}-${{ github.event.inputs.end_module }})"
+                  }
+              ]
+          }
+          with open("docs/live_office_state.json", "w", encoding="utf-8") as f:
+              json.dump(state, f, ensure_ascii=False, indent=2)
+          '
 
       - name: Run Selected Flow (13-Module or v3.1)
+        id: run-pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          R_LIBS_USER: ~/R/library
         run: |
           if [ "${{ github.event.inputs.workflow_mode }}" = "1_Yeni_13_Modullu_Evrensel_Sistem" ]; then
             echo ">>> Akis 1 Secildi: Yeni 13 Modullu Evrensel Sistem"
@@ -95,19 +153,61 @@ jobs:
                 --lang "${{ github.event.inputs.language }}" \
                 --tier "${{ github.event.inputs.target_journal_or_tier }}"
             else
-              echo "v3.1 orkestrator dosyasi (main_orchestrator_v3_1.py) depo kokunde aranacak."
-              ls -la
+              echo "v3.1 orkestrator dosyasi (main_orchestrator_v3_1.py) depo kokunde bulunamadi."
+              exit 1
             fi
           fi
 
+      - name: Update live office state and clean stray .tar files
+        if: always()
+        run: |
+          find . -maxdepth 4 -name "*.tar" -type f -delete || true
+          python -c '
+          import datetime, json, os
+          os.makedirs("docs", exist_ok=True)
+          now = datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M:%S")
+          outcome = "${{ job.status }}"
+          status_val = "completed" if outcome == "success" else "error"
+          msg_val = "13 modullu hat tamamlandi, yayin ZIP paketi hazir." if status_val == "completed" else "Workflow sirasinda hata olustu, loglari kontrol edin."
+          state_path = "docs/live_office_state.json"
+          state = {}
+          if os.path.isfile(state_path):
+              with open(state_path, "r", encoding="utf-8") as f:
+                  state = json.load(f)
+          events = state.get("recent_events", [])
+          events.append({"time": now, "agent_name": "Baş Koordinatör", "message": msg_val})
+          state.update({
+              "status": status_val,
+              "active_agent": "koordinator",
+              "speech_text_tr": msg_val,
+              "stage_number": int("${{ github.event.inputs.end_module }}" or "13") if status_val == "completed" else state.get("stage_number", 0),
+              "total_stages": 13,
+              "selected_journal": "${{ github.event.inputs.target_journal_or_tier }}",
+              "github_run_url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
+              "recent_events": events[-25:]
+          })
+          with open(state_path, "w", encoding="utf-8") as f:
+              json.dump(state, f, ensure_ascii=False, indent=2)
+          '
+
+      - name: Sync live_office_state.json to repository
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/live_office_state.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update live_office_state.json [skip ci]"
+            git push origin HEAD:main || true
+          fi
+
       - name: Upload Artifact ZIP
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: akademik-ofis-${{ github.event.inputs.project_or_input }}-cikti
           path: |
-            projeler/
-            output_bundle/
-            outputs/
-            *.docx
-            *.xlsx
+            output_bundle/Modul_13_Yayin_Paketi.zip
+            projeler/${{ github.event.inputs.project_or_input }}/13_Modul_13_Yayin_Paketi/Modul_13_Yayin_Paketi.zip
+            projeler/${{ github.event.inputs.project_or_input }}/12_Modul_12_Arsiv/Modul_12_Tam_Islem_Arsivi.zip
           if-no-files-found: warn
