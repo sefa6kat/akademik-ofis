@@ -8,7 +8,7 @@
   "total_review_rounds": 13,
   "verified_doi_count": 0,
   "selected_journal": "Computers and Electronics in Agriculture",
-  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/48152082440",
+  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/48153631359",
   "recent_events": [
     {
       "time": "20:20:52",
@@ -17,6 +17,11 @@
     },
     {
       "time": "20:20:55",
+      "agent_name": "Baş Koordinatör",
+      "message": "13 modullu kosu sirasinda hata olustu, loglari kontrol edin."
+    },
+    {
+      "time": "20:25:56",
       "agent_name": "Baş Koordinatör",
       "message": "13 modullu kosu sirasinda hata olustu, loglari kontrol edin."
     }
