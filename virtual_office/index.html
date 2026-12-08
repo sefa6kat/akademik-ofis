@@ -3,122 +3,341 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7/24 Otonom Akademik Sanal Araştırma Ofisi (Bulut & Mobil Web)</title>
+  <title>7/24 Otonom Akademik Sanal Araştırma Ofisi (Bulut &amp; Mobil Web)</title>
   <style>
     :root {
-      --bg: #0b1120; --panel: #162033; --border: #2b3b55; --accent: #38bdf8;
-      --green: #22c55e; --amber: #f59e0b; --red: #ef4444; --text: #f8fafc; --muted: #94a3b8;
+      --bg: #0b1120;
+      --panel: #162033;
+      --border: #2b3b55;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); display: grid; grid-template-columns: 1fr 400px; min-height: 100vh; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      grid-template-columns: 1fr 410px;
+      min-height: 100vh;
+    }
     @media (max-width: 980px) {
-      body { grid-template-columns: 1fr; height: auto; overflow-y: auto; }
+      body {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow-y: auto;
+      }
     }
-    .left-stage { display: flex; flex-direction: column; padding: 12px; gap: 10px; }
-    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; background: var(--panel); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(56,189,248,0.15); color: var(--accent); }
-    canvas { width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; background: #0f172a; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 10px 28px rgba(0,0,0,0.4); }
-    .voice-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); }
-    button { cursor: pointer; border: none; border-radius: 8px; padding: 9px 13px; font-weight: 600; font-size: 13px; transition: 0.15s; }
+    .left-stage {
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      gap: 10px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+    }
+    canvas {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 62vh;
+      background: #0f172a;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: var(--panel);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-weight: 600;
+      font-size: 13px;
+      transition: 0.15s;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
     .btn-primary { background: var(--accent); color: #0f172a; }
     .btn-mic { background: var(--red); color: white; }
     .btn-mic.listening { animation: pulse 1s infinite; background: #dc2626; }
     .btn-green { background: var(--green); color: #052e16; }
     .btn-ghost { background: #26354d; color: #e2e8f0; }
-    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
-    .right-sidebar { background: var(--panel); border-left: 1px solid var(--border); padding: 14px; display: flex; flex-direction: column; gap: 11px; max-height: 100vh; overflow-y: auto; }
-    @media (max-width: 980px) { .right-sidebar { max-height: none; border-left: none; border-top: 1px solid var(--border); } }
-    h3 { font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
-    label { font-size: 11.5px; color: var(--muted); display: block; margin-bottom: 3px; }
-    input, select, textarea { width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border); background: #0b1120; color: white; font-size: 13px; margin-bottom: 7px; }
-    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .m-card { background: #0b1120; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); }
-    .m-val { font-size: 17px; font-weight: 700; color: var(--accent); }
-    .log-box { min-height: 150px; max-height: 230px; background: #0b1120; border-radius: 8px; border: 1px solid var(--border); padding: 9px; overflow-y: auto; font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
-    .log-item { border-bottom: 1px solid #1e293b; padding-bottom: 4px; line-height: 1.35; }
-    details { background: #0b1120; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
-    summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--amber); }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .right-sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      max-height: 100vh;
+      overflow-y: auto;
+    }
+    @media (max-width: 980px) {
+      .right-sidebar {
+        max-height: none;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+    h3 {
+      font-size: 13px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    label {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #0b1120;
+      color: white;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .m-card {
+      background: #0b1120;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .m-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .log-box {
+      min-height: 150px;
+      max-height: 230px;
+      background: #0b1120;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 9px;
+      overflow-y: auto;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .log-item {
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 4px;
+      line-height: 1.35;
+    }
+    .log-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    details {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--amber);
+    }
   </style>
 </head>
 <body>
   <div class="left-stage">
     <div class="topbar">
       <div>
-        <strong>🏛️ 7/24 Otonom Akademik Sanal Araştırma Ofisi</strong>
+        <strong>7/24 Otonom Akademik Sanal Araştırma Ofisi</strong>
         <span id="statusBadge" class="badge" style="margin-left:6px;">Bağlantı Hazır</span>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-        <label style="margin:0; color:#e2e8f0;"><input type="checkbox" id="ttsToggle" checked style="width:auto; margin:0 5px 0 0;"/>🔊 Türkçe Ses</label>
-        <button class="btn-green" onclick="downloadLatestCloudZip()">📦 Son Master ZIP İndir</button>
+        <label style="margin:0; color:#e2e8f0;">
+          <input type="checkbox" id="ttsToggle" checked style="width:auto; margin:0 5px 0 0;" />
+          Türkçe Ses
+        </label>
+        <button type="button" class="btn-green" onclick="downloadLatestCloudZip()">Son Yayın ZIP İndir</button>
       </div>
     </div>
 
     <canvas id="officeCanvas" width="920" height="518"></canvas>
 
     <div class="voice-bar">
-      <button id="micBtn" class="btn-mic" onclick="toggleMic()">🎤 Bas & Ekiple Konuş</button>
-      <input id="voiceInput" placeholder="Telefondan/PC'den sesli konuşun veya yazın (Örn: Hangi aşamadayız, hakem puanı kaç?)" style="margin:0; flex:1; min-width:200px;" onkeydown="if(event.key==='Enter') sendQuestion()" />
-      <button class="btn-primary" onclick="sendQuestion()">Sor</button>
+      <button type="button" id="micBtn" class="btn-mic" onclick="toggleMic()">Bas &amp; Ekiple Konuş</button>
+      <input
+        id="voiceInput"
+        placeholder="Sesli konuşun veya yazın (Örn: Hangi aşamadayız, hakem puanı kaç?)"
+        style="margin:0; flex:1; min-width:200px;"
+        onkeydown="if(event.key==='Enter') sendQuestion()"
+      />
+      <button type="button" class="btn-primary" onclick="sendQuestion()">Sor</button>
     </div>
   </div>
 
   <div class="right-sidebar">
     <details id="cloudSettingsBox">
-      <summary>🔐 Tek Seferlik Bulut Bağlantı Ayarı (Cihazda Kaydedilir)</summary>
+      <summary>Tek Seferlik Bulut Bağlantı Ayarı (Cihazda Kaydedilir)</summary>
       <div style="margin-top:8px;">
         <label>GitHub Kullanıcı Adı / Depo Adı</label>
-        <input type="text" id="cfgRepo" placeholder="orn: sefaaltikat/otonom-akademik-istasyon" />
-        <label>GitHub Erişim Anahtarı (Personal Access Token - repo & workflow yetkili)</label>
+        <input type="text" id="cfgRepo" placeholder="orn: sefa6kat/akademik-ofis" />
+        <label>GitHub Erişim Anahtarı (Personal Access Token - repo &amp; workflow yetkili)</label>
         <input type="password" id="cfgGhToken" placeholder="ghp_... veya github_pat_..." />
         <label>Gemini API Anahtarı (Yalnızca Sesli Sohbet Yanıtı İçin İsteğe Bağlı)</label>
         <input type="password" id="cfgGeminiKey" placeholder="AIza..." />
-        <button class="btn-ghost" style="width:100%;" onclick="saveDeviceSettings()">💾 Bu Cihaza (Tel / Ev / Üniversite) Kaydet</button>
+        <button type="button" class="btn-ghost" style="width:100%;" onclick="saveDeviceSettings()">Bu Cihaza Kaydet</button>
       </div>
     </details>
 
-    <h3>📊 Canlı Bulut Göstergeleri</h3>
+    <h3>Canlı Bulut Göstergeleri</h3>
     <div class="metrics">
-      <div class="m-card"><div style="font-size:11px;color:#94a3b8;">Aşama</div><div class="m-val" id="mStage">0 / 7</div></div>
+      <div class="m-card"><div style="font-size:11px;color:#94a3b8;">Aşama / Modül</div><div class="m-val" id="mStage">0 / 13</div></div>
       <div class="m-card"><div style="font-size:11px;color:#94a3b8;">İzole Hakem Turu</div><div class="m-val" id="mRound">0 / 10</div></div>
       <div class="m-card"><div style="font-size:11px;color:#94a3b8;">Son Hakem Puanı</div><div class="m-val" id="mScore">-</div></div>
       <div class="m-card"><div style="font-size:11px;color:#94a3b8;">Doğrulanmış DOI</div><div class="m-val" id="mDoi">0</div></div>
     </div>
-    <div style="font-size:12px; color:#cbd5e1; display:flex; justify-content:space-between;">
+    <div style="font-size:12px; color:#cbd5e1; display:flex; justify-content:space-between; gap:8px;">
       <span>Hedef Dergi: <strong id="mJournal" style="color:#38bdf8;">-</strong></span>
-      <a id="runLink" href="#" target="_blank" style="color:#f59e0b; display:none; font-size:11.5px;">Bulut Logu ↗</a>
+      <a id="runLink" href="#" target="_blank" rel="noopener noreferrer" style="color:#f59e0b; display:none; font-size:11.5px;">Bulut Logu ↗</a>
     </div>
 
     <hr style="border-color:#2b3b55;" />
-    <h3>🚀 Bulut İş İstasyonuna Görev Ver</h3>
-    <div>
+    <h3>Bulut İş İstasyonuna Görev Ver</h3>
+    <form id="taskForm" onsubmit="event.preventDefault(); triggerCloudOrLocalPipeline();">
+      <label>Proje Adı (13-Modül)</label>
+      <input type="text" id="fProject" value="gol_calismasi" />
+
       <label>1. Bilgisayardan / Telefondan Excel veya CSV Yükle (İsteğe Bağlı)</label>
       <input type="file" id="fExcel" accept=".xlsx,.xls,.csv,.nc,.zip" />
-      <label>2. Veya Veri Çekilecek URL / Drive Dosya Adı</label>
-      <input type="text" id="fUrl" placeholder="https://zenodo.org/records/... veya veri.xlsx" />
+
+      <label>2. Veya Veri / Excel Yolu (00_Girdi/veri.xlsx veya data_input/...)</label>
+      <input type="text" id="fUrl" value="00_Girdi/veri.xlsx" placeholder="00_Girdi/veri.xlsx veya data_input/veri.xlsx" />
+
       <label>3. Araştırma Konusu / Deneysel Kurgu</label>
       <input type="text" id="fTopic" value="Riverine CO2 efflux dynamics and catchment hydro-morphological controls" />
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label>Hedef Dil</label>
+          <select id="fLang">
+            <option value="English" selected>English</option>
+            <option value="Turkish">Turkish</option>
+          </select>
+        </div>
+        <div>
+          <label>Bölüm Yapısı</label>
+          <select id="fSecMode">
+            <option value="combined" selected>combined</option>
+            <option value="separate">separate</option>
+          </select>
+        </div>
+      </div>
+
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
         <div>
           <label>Lit. Excel Kalibrasyonu</label>
-          <select id="fCal"><option value="true" selected>Açık (Önce Düzenle)</option><option value="false">Kapalı</option></select>
+          <select id="fCal">
+            <option value="true" selected>Açık (Önce Düzenle)</option>
+            <option value="false">Kapalı</option>
+          </select>
         </div>
         <div>
-          <label>Sert Hakem Sayısı</label>
-          <select id="fRounds"><option value="10" selected>10 İzole Pencere</option><option value="5">5 Pencere</option><option value="3">3 Pencere</option></select>
+          <label>Sert Hakem / Modül Bitiş</label>
+          <select id="fRounds">
+            <option value="10" selected>10 İzole Pencere</option>
+            <option value="5">5 Pencere</option>
+            <option value="3">3 Pencere</option>
+          </select>
         </div>
       </div>
+
       <label>Özel Metodolojik Notlar (Birimler, örneklem vb.)</label>
       <textarea id="fNotes" rows="2" placeholder="Örn: CO2 birimleri mikromol/m2s (flux), doğal varyans korunsun."></textarea>
-      <button id="startBtn" class="btn-primary" style="width:100%;" onclick="triggerCloudOrLocalPipeline()">▶️ Bulutta Başlat (Bilgisayarı Kapatabilirsiniz)</button>
-    </div>
 
-    <h3>🎙️ Ofis İçi Canlı Konuşma Akışı</h3>
-    <div class="log-box" id="logBox"></div>
+      <div style="display:flex; gap:8px;">
+        <button id="startBtn" type="submit" class="btn-primary" style="flex:1;">Bulutta Başlat</button>
+        <button type="button" class="btn-ghost" onclick="resetTaskForm()">Formu Sıfırla</button>
+      </div>
+    </form>
+
+    <div>
+      <div class="log-meta">
+        <h3>Ofis İçi Canlı Konuşma &amp; Log Akışı</h3>
+        <span id="mUpdated">Son sync: -</span>
+      </div>
+      <div class="log-box" id="logBox"></div>
+    </div>
   </div>
 
 <script>
-const canvas = document.getElementById('officeCanvas');
-const ctx = canvas.getContext('2d');
+const TASK_FORM_KEY = "ws_task_form_v1";
+
+const DEFAULT_TASK_FORM = {
+  project: "gol_calismasi",
+  url: "00_Girdi/veri.xlsx",
+  topic: "Riverine CO2 efflux dynamics and catchment hydro-morphological controls",
+  lang: "English",
+  secMode: "combined",
+  cal: "true",
+  rounds: "10",
+  notes: ""
+};
+
+const canvas = document.getElementById("officeCanvas");
+const ctx = canvas.getContext("2d");
 let lastSpoken = "";
 let packetAnim = { active: false, x: 155, y: 125, tx: 155, ty: 125, progress: 1 };
 
@@ -131,50 +350,207 @@ const desks = {
   hakem:       { x: 755, y: 365, color: "#ef4444", label: "Camlı Sert Hakem Odası", sub: "10x Yüzüme Vur" }
 };
 
-let liveState = { active_agent: "koordinator", speech_text_tr: "Sanal Araştırma Ofisi hazır.", stage_number: 0, review_round: 0 };
+let liveState = {
+  status: "ready",
+  active_agent: "koordinator",
+  speech_text_tr: "Sanal Araştırma Ofisi hazır.",
+  stage_number: 0,
+  total_stages: 13,
+  review_round: 0,
+  total_review_rounds: 10,
+  rigor_score: null,
+  verified_doi_count: 0,
+  selected_journal: "-",
+  recent_events: [],
+  last_synced_at: "-"
+};
 
-// GitHub Pages URL'sinden otomatik repo tahmini (orn: kullanici.github.io/depo-adi/)
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function readTaskForm() {
+  return {
+    project: document.getElementById("fProject").value.trim() || DEFAULT_TASK_FORM.project,
+    url: document.getElementById("fUrl").value.trim() || DEFAULT_TASK_FORM.url,
+    topic: document.getElementById("fTopic").value.trim() || DEFAULT_TASK_FORM.topic,
+    lang: document.getElementById("fLang").value || DEFAULT_TASK_FORM.lang,
+    secMode: document.getElementById("fSecMode").value || DEFAULT_TASK_FORM.secMode,
+    cal: document.getElementById("fCal").value || DEFAULT_TASK_FORM.cal,
+    rounds: document.getElementById("fRounds").value || DEFAULT_TASK_FORM.rounds,
+    notes: document.getElementById("fNotes").value
+  };
+}
+
+function writeTaskForm(data) {
+  const merged = { ...DEFAULT_TASK_FORM, ...(data || {}) };
+  document.getElementById("fProject").value = merged.project;
+  document.getElementById("fUrl").value = merged.url;
+  document.getElementById("fTopic").value = merged.topic;
+  document.getElementById("fLang").value = merged.lang;
+  document.getElementById("fSecMode").value = merged.secMode;
+  document.getElementById("fCal").value = merged.cal;
+  document.getElementById("fRounds").value = merged.rounds;
+  document.getElementById("fNotes").value = merged.notes;
+}
+
+function saveTaskForm() {
+  try {
+    localStorage.setItem(TASK_FORM_KEY, JSON.stringify(readTaskForm()));
+  } catch (_) {}
+}
+
+function loadTaskForm() {
+  try {
+    const raw = localStorage.getItem(TASK_FORM_KEY);
+    return raw ? { ...DEFAULT_TASK_FORM, ...JSON.parse(raw) } : { ...DEFAULT_TASK_FORM };
+  } catch (_) {
+    return { ...DEFAULT_TASK_FORM };
+  }
+}
+
+function resetTaskForm() {
+  writeTaskForm(DEFAULT_TASK_FORM);
+  saveTaskForm();
+  pushLocalEvent("Sistem", "Görev formu varsayılan değerlere sıfırlandı.");
+}
+
+function bindTaskFormPersistence() {
+  const ids = ["fProject", "fUrl", "fTopic", "fLang", "fSecMode", "fCal", "fRounds", "fNotes"];
+  ids.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", saveTaskForm);
+    el.addEventListener("change", saveTaskForm);
+  });
+}
+
 function detectDefaultRepo() {
-  const saved = localStorage.getItem('ws_gh_repo');
+  const saved = localStorage.getItem("ws_gh_repo");
   if (saved) return saved;
-  if (location.hostname.endsWith('.github.io')) {
-    const owner = location.hostname.split('.')[0];
-    const parts = location.pathname.split('/').filter(Boolean);
+  if (location.hostname.endsWith(".github.io")) {
+    const owner = location.hostname.split(".")[0];
+    const parts = location.pathname.split("/").filter(Boolean);
     if (parts.length > 0) return `${owner}/${parts[0]}`;
   }
-  return '';
+  return "";
 }
 
 function loadDeviceSettings() {
-  document.getElementById('cfgRepo').value = detectDefaultRepo();
-  document.getElementById('cfgGhToken').value = localStorage.getItem('ws_gh_token') || '';
-  document.getElementById('cfgGeminiKey').value = localStorage.getItem('ws_gemini_key') || '';
-  if (!localStorage.getItem('ws_gh_token') && location.protocol.startsWith('http') && !location.hostname.includes('127.0.0.1')) {
-    document.getElementById('cloudSettingsBox').open = true;
+  document.getElementById("cfgRepo").value = detectDefaultRepo();
+  document.getElementById("cfgGhToken").value = localStorage.getItem("ws_gh_token") || "";
+  document.getElementById("cfgGeminiKey").value = localStorage.getItem("ws_gemini_key") || "";
+  if (!localStorage.getItem("ws_gh_token") && location.protocol.startsWith("http") && !location.hostname.includes("127.0.0.1")) {
+    document.getElementById("cloudSettingsBox").open = true;
   }
 }
-loadDeviceSettings();
 
 function saveDeviceSettings() {
-  localStorage.setItem('ws_gh_repo', document.getElementById('cfgRepo').value.trim());
-  localStorage.setItem('ws_gh_token', document.getElementById('cfgGhToken').value.trim());
-  localStorage.setItem('ws_gemini_key', document.getElementById('cfgGeminiKey').value.trim());
-  document.getElementById('cloudSettingsBox').open = false;
-  speakTurkish("Bulut bağlantı ayarlarınız bu cihaza güvenle kaydedildi hocam.");
+  localStorage.setItem("ws_gh_repo", document.getElementById("cfgRepo").value.trim());
+  localStorage.setItem("ws_gh_token", document.getElementById("cfgGhToken").value.trim());
+  localStorage.setItem("ws_gemini_key", document.getElementById("cfgGeminiKey").value.trim());
+  document.getElementById("cloudSettingsBox").open = false;
+  speakTurkish("Bulut bağlantı ayarlarınız bu cihaza kaydedildi.");
   pollState();
 }
 
 function speakTurkish(text, pitch = 1.0, rate = 1.02) {
-  if (!document.getElementById('ttsToggle').checked || !('speechSynthesis' in window)) return;
+  if (!document.getElementById("ttsToggle").checked || !("speechSynthesis" in window) || !text) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'tr-TR';
+  u.lang = "tr-TR";
   u.pitch = pitch;
   u.rate = rate;
   const voices = window.speechSynthesis.getVoices();
-  const trVoice = voices.find(v => v.lang.startsWith('tr'));
+  const trVoice = voices.find((v) => v.lang.startsWith("tr"));
   if (trVoice) u.voice = trVoice;
   window.speechSynthesis.speak(u);
+}
+
+function renderAll() {
+  const s = liveState;
+  const badgeEl = document.getElementById("statusBadge");
+  if (s.status === "running") {
+    badgeEl.textContent = "Bulutta Çalışıyor";
+  } else if (s.status === "completed") {
+    badgeEl.textContent = "Paket Hazır";
+  } else if (s.status === "error") {
+    badgeEl.textContent = "Hata";
+  } else {
+    badgeEl.textContent = "Hazır Bekliyor";
+  }
+
+  const maxStage = s.total_stages || 13;
+  document.getElementById("mStage").textContent = `${s.stage_number || 0} / ${maxStage}`;
+  document.getElementById("mRound").textContent = `${s.review_round || 0} / ${s.total_review_rounds || 10}`;
+  document.getElementById("mScore").textContent = s.rigor_score != null ? `${s.rigor_score}/100` : "-";
+  document.getElementById("mDoi").textContent = s.verified_doi_count || 0;
+  document.getElementById("mJournal").textContent = s.selected_journal || readTaskForm().topic.slice(0, 32) || "-";
+  document.getElementById("mUpdated").textContent = `Son sync: ${s.last_synced_at || "-"}`;
+
+  const rLink = document.getElementById("runLink");
+  if (s.github_run_url) {
+    rLink.href = s.github_run_url;
+    rLink.style.display = "inline";
+  } else {
+    rLink.style.display = "none";
+  }
+
+  const lb = document.getElementById("logBox");
+  const nearBottom = lb.scrollHeight - lb.clientHeight - lb.scrollTop < 32;
+  lb.innerHTML = (s.recent_events || [])
+    .slice()
+    .reverse()
+    .map((ev) => `<div class="log-item"><span style="color:#38bdf8;font-weight:600;">[${escapeHtml(ev.time)}] ${escapeHtml(ev.agent_name)}:</span> ${escapeHtml(ev.message)}</div>`)
+    .join("");
+  if (nearBottom) {
+    lb.scrollTop = lb.scrollHeight;
+  }
+}
+
+function pushLocalEvent(agentName, message, speech = false) {
+  const time = new Date().toLocaleTimeString("tr-TR");
+  const events = Array.isArray(liveState.recent_events) ? [...liveState.recent_events] : [];
+  events.push({ time, agent_name: agentName, message });
+  liveState = {
+    ...liveState,
+    recent_events: events,
+    speech_text_tr: message,
+    last_synced_at: time
+  };
+  renderAll();
+  if (speech) {
+    lastSpoken = message;
+    speakTurkish(message);
+  }
+}
+
+function resetMetricsForNewRun(formCfg) {
+  const time = new Date().toLocaleTimeString("tr-TR");
+  liveState = {
+    status: "running",
+    active_agent: "koordinator",
+    speech_text_tr: `${formCfg.project} projesi için koşu başlatıldı.`,
+    stage_number: 1,
+    total_stages: 13,
+    review_round: 0,
+    total_review_rounds: Number.parseInt(formCfg.rounds, 10) || 10,
+    rigor_score: null,
+    verified_doi_count: 0,
+    selected_journal: formCfg.project,
+    recent_events: [
+      {
+        time,
+        agent_name: "Baş Koordinatör",
+        message: `Yeni koşu başlatıldı (${formCfg.project} | ${formCfg.url} | ${formCfg.lang})`
+      }
+    ],
+    last_synced_at: time
+  };
+  renderAll();
 }
 
 function applyStateToUI(s) {
@@ -186,50 +562,40 @@ function applyStateToUI(s) {
     if (s.handoff_from && s.handoff_to && desks[s.handoff_from] && desks[s.handoff_to]) {
       packetAnim = {
         active: true,
-        x: desks[s.handoff_from].x, y: desks[s.handoff_from].y,
-        tx: desks[s.handoff_to].x, ty: desks[s.handoff_to].y,
+        x: desks[s.handoff_from].x,
+        y: desks[s.handoff_from].y,
+        tx: desks[s.handoff_to].x,
+        ty: desks[s.handoff_to].y,
         progress: 0
       };
     }
   }
-  liveState = s;
-  document.getElementById('statusBadge').textContent =
-    s.status === 'running' ? '⚡ Bulutta Çalışıyor' : (s.status === 'completed' ? '✅ Paket Hazır' : 'Hazır Bekliyor');
-  document.getElementById('mStage').textContent = `${s.stage_number || 0} / 7`;
-  document.getElementById('mRound').textContent = `${s.review_round || 0} / ${s.total_review_rounds || 10}`;
-  document.getElementById('mScore').textContent = s.rigor_score ? `${s.rigor_score}/100` : '-';
-  document.getElementById('mDoi').textContent = s.verified_doi_count || 0;
-  document.getElementById('mJournal').textContent = s.selected_journal || '-';
-
-  const rLink = document.getElementById('runLink');
-  if (s.github_run_url) { rLink.href = s.github_run_url; rLink.style.display = 'inline'; }
-
-  const lb = document.getElementById('logBox');
-  lb.innerHTML = (s.recent_events || []).slice().reverse().map(ev =>
-    `<div class="log-item"><span style="color:#38bdf8;font-weight:600;">[${ev.time}] ${ev.agent_name}:</span> ${ev.message}</div>`
-  ).join('');
+  liveState = {
+    ...liveState,
+    ...s,
+    last_synced_at: new Date().toLocaleTimeString("tr-TR")
+  };
+  renderAll();
 }
 
 async function pollState() {
-  const repo = localStorage.getItem('ws_gh_repo');
-  const token = localStorage.getItem('ws_gh_token');
+  const repo = (localStorage.getItem("ws_gh_repo") || "").trim();
+  const token = (localStorage.getItem("ws_gh_token") || "").trim();
 
-  // 1. GitHub Bulut API uzerinden canli okuma (Private veya Public fark etmeksizin anlik, onbelleksiz!)
   if (repo && token) {
     try {
       const r = await fetch(`https://api.github.com/repos/${repo}/contents/docs/live_office_state.json?t=${Date.now()}`, {
-        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github.v3.raw' }
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.v3.raw" }
       });
       if (r.ok) {
         const s = await r.json();
         applyStateToUI(s);
         return;
       }
-    } catch (e) {}
+    } catch (_) {}
   }
 
-  // 2. Yerel sunucu veya statik sayfa uzerinden yedek okuma
-  for (const url of ['/api/state', './live_office_state.json?t=' + Date.now()]) {
+  for (const url of ["/api/state", `./live_office_state.json?t=${Date.now()}`]) {
     try {
       const r = await fetch(url);
       if (r.ok) {
@@ -237,16 +603,14 @@ async function pollState() {
         applyStateToUI(s);
         return;
       }
-    } catch (e) {}
+    } catch (_) {}
   }
 }
-setInterval(pollState, 4500);
-pollState();
 
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onload = () => resolve(reader.result.split(",")[1]);
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
@@ -257,15 +621,15 @@ async function uploadFileToGitHubRepo(repo, token, file) {
   const path = `data_input/${file.name}`;
   let sha = undefined;
   const check = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
-    headers: { 'Authorization': `Bearer ${token}` }
+    headers: { Authorization: `Bearer ${token}` }
   });
   if (check.ok) {
     const meta = await check.json();
     sha = meta.sha;
   }
   const putResp = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
-    method: 'PUT',
-    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+    method: "PUT",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       message: `upload dataset: ${file.name}`,
       content: b64,
@@ -273,113 +637,118 @@ async function uploadFileToGitHubRepo(repo, token, file) {
     })
   });
   if (!putResp.ok) throw new Error("Excel dosyası GitHub deposuna yüklenemedi.");
-  return file.name;
+  return path;
 }
 
 async function triggerCloudOrLocalPipeline() {
-  const repo = localStorage.getItem('ws_gh_repo');
-  const token = localStorage.getItem('ws_gh_token');
-  const excelFile = document.getElementById('fExcel').files[0];
-  const urlVal = document.getElementById('fUrl').value.trim();
-  const topicVal = document.getElementById('fTopic').value.trim();
-  const calVal = document.getElementById('fCal').value;
-  const roundsVal = document.getElementById('fRounds').value;
-  const notesVal = document.getElementById('fNotes').value.trim();
+  const formCfg = saveTaskForm();
+  const repo = (localStorage.getItem("ws_gh_repo") || "").trim();
+  const token = (localStorage.getItem("ws_gh_token") || "").trim();
+  const excelFile = document.getElementById("fExcel").files[0];
+  const btn = document.getElementById("startBtn");
 
-  // Bulut GitHub Modu
+  resetMetricsForNewRun(formCfg);
+
   if (repo && token) {
-    const btn = document.getElementById('startBtn');
     btn.disabled = true;
-    btn.textContent = "⏳ Bulut Sunucusu Uyandırılıyor...";
+    btn.textContent = "Bulut Sunucusu Uyandırılıyor...";
     try {
-      let dataSource = urlVal;
-      let mode = urlVal.startsWith('http') ? 'url_fetch' : (urlVal ? 'drive_or_local' : 'autonomous');
-
+      let excelPath = formCfg.url;
       if (excelFile) {
-        speakTurkish("Excel veri setiniz bulut sunucusuna yükleniyor hocam.");
-        dataSource = await uploadFileToGitHubRepo(repo, token, excelFile);
-        mode = 'drive_or_local';
+        pushLocalEvent("Veri & Excel Kalibrasyon", `${excelFile.name} dosyası buluta yükleniyor...`, true);
+        excelPath = await uploadFileToGitHubRepo(repo, token, excelFile);
+        document.getElementById("fUrl").value = excelPath;
+        saveTaskForm();
       }
 
       const wfResp = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/academic_workstation.yml/dispatches`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify({
-          ref: 'main',
+          ref: "main",
           inputs: {
-            calisma_modu: mode,
-            veri_kaynagi: dataSource,
-            arastirma_konusu: topicVal,
-            literatur_excel_kalibrasyonu: calVal,
-            sert_hakem_tur_sayisi: String(roundsVal),
-            hedef_dil: 'English',
-            dergi_filtresi: 'SCIE_Subscription_Q1_Q4',
-            ozel_notlar: notesVal
+            workflow_mode: "1_Yeni_13_Modullu_Evrensel_Sistem",
+            project_or_input: formCfg.project,
+            excel_path: excelPath,
+            target_journal_or_tier: formCfg.topic,
+            language: formCfg.lang,
+            section_mode: formCfg.secMode,
+            start_module_or_rounds: "1",
+            end_module: "13"
           }
         })
       });
 
       if (wfResp.status === 204 || wfResp.ok) {
-        speakTurkish("Bulut iş istasyonu uyandırıldı hocam! İsterseniz bilgisayarınızı veya telefon ekranınızı kapatabilirsiniz, ekip arka planda çalışmaya başladı.");
-        document.getElementById('statusBadge').textContent = "⚡ Bulut Başlatıldı";
+        pushLocalEvent("Baş Koordinatör", "Bulut iş istasyonu tetiklendi; 13 modüllük hat çalışmaya başladı.", true);
+        setTimeout(pollState, 2000);
       } else {
         const errTxt = await wfResp.text();
-        alert("Bulut tetikleme hatası: " + errTxt);
+        liveState.status = "error";
+        pushLocalEvent("Sistem", `Bulut tetikleme hatası: ${errTxt}`);
       }
     } catch (err) {
-      alert("Hata: " + err.message);
+      liveState.status = "error";
+      pushLocalEvent("Sistem", `Hata: ${err.message}`);
     } finally {
       btn.disabled = false;
-      btn.textContent = "▶️ Bulutta Başlat (Bilgisayarı Kapatabilirsiniz)";
+      btn.textContent = "Bulutta Başlat";
     }
     return;
   }
 
-  // Yerel Sunucu Modu (Yedek)
   const fd = new FormData();
-  fd.append('topic', topicVal);
-  fd.append('data_url', urlVal);
-  fd.append('mode', urlVal.startsWith('http') ? 'url_fetch' : (excelFile ? 'drive_or_local' : 'autonomous'));
-  fd.append('calibrate_lit', calVal);
-  fd.append('rounds', roundsVal);
-  fd.append('notes', notesVal);
-  if (excelFile) fd.append('excel_file', excelFile);
+  fd.append("project", formCfg.project);
+  fd.append("topic", formCfg.topic);
+  fd.append("data_url", formCfg.url);
+  fd.append("language", formCfg.lang);
+  fd.append("section_mode", formCfg.secMode);
+  fd.append("calibrate_lit", formCfg.cal);
+  fd.append("rounds", formCfg.rounds);
+  fd.append("notes", formCfg.notes);
+  if (excelFile) fd.append("excel_file", excelFile);
 
   try {
-    const r = await fetch('/api/upload_and_start', { method: 'POST', body: fd });
+    const r = await fetch("/api/upload_and_start", { method: "POST", body: fd });
     const j = await r.json();
-    speakTurkish(j.message);
-  } catch (e) {
-    document.getElementById('cloudSettingsBox').open = true;
-    alert("Buluttan çalıştırmak için lütfen sağ üstteki 'Tek Seferlik Bulut Bağlantı Ayarı' kutusuna GitHub Depo ve Token bilginizi girin.");
+    pushLocalEvent("Baş Koordinatör", j.message || "Yerel koşu başlatıldı.", true);
+  } catch (_) {
+    document.getElementById("cloudSettingsBox").open = true;
+    liveState.status = "ready";
+    pushLocalEvent("Sistem", "Bulut bağlantısı için GitHub Depo ve Token bilgisini girin.");
   }
 }
 
 async function downloadLatestCloudZip() {
-  const repo = (localStorage.getItem('ws_gh_repo') || '').trim();
-  const token = (localStorage.getItem('ws_gh_token') || '').trim();
+  const repo = (localStorage.getItem("ws_gh_repo") || "").trim();
+  const token = (localStorage.getItem("ws_gh_token") || "").trim();
 
   if (!repo || !token) {
-    alert("Tarayıcıda ws_gh_repo veya ws_gh_token kayıtlı değil. Lütfen depo ve token bilgisini girin.");
+    try {
+      window.location.href = "/api/download_latest_zip";
+      return;
+    } catch (_) {}
+    alert("Tarayıcıda GitHub depo veya token bilgisi kayıtlı değil.");
     return;
   }
 
   try {
     const res = await fetch(`https://api.github.com/repos/${repo}/actions/artifacts?per_page=30`, {
       headers: {
-        'Authorization': `Bearer ${token}`,
-        'Accept': 'application/vnd.github+json'
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json"
       }
     });
-
-    if (!res.ok) {
-      throw new Error(`GitHub API hatası: ${res.status}`);
-    }
+    if (!res.ok) throw new Error(`GitHub API hatası: ${res.status}`);
 
     const data = await res.json();
-    const validArtifacts = (data.artifacts || []).filter(a => !a.expired);
+    const validArtifacts = (data.artifacts || []).filter((a) => !a.expired);
     const targetArtifact =
-      validArtifacts.find(a => /Final_Master_Makale_Paketi/i.test(a.name)) ||
+      validArtifacts.find((a) => /(Yayin_Paketi|Final_Master_Makale_Paketi|cikti)/i.test(a.name)) ||
       validArtifacts[0];
 
     if (!targetArtifact) {
@@ -387,88 +756,80 @@ async function downloadLatestCloudZip() {
       return;
     }
 
-    if (typeof speakTurkish === 'function') {
-      speakTurkish(`${targetArtifact.name} ZIP dosyası indiriliyor hocam.`);
-    }
+    speakTurkish(`${targetArtifact.name} ZIP dosyası indiriliyor.`);
 
     const dlRes = await fetch(targetArtifact.archive_download_url, {
       headers: {
-        'Authorization': `Bearer ${token}`,
-        'Accept': 'application/vnd.github+json'
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json"
       }
     });
-
-    if (!dlRes.ok) {
-      throw new Error(`Artefakt indirme hatası: ${dlRes.status}`);
-    }
+    if (!dlRes.ok) throw new Error(`Artefakt indirme hatası: ${dlRes.status}`);
 
     const blob = await dlRes.blob();
     const url = URL.createObjectURL(blob);
-    const fileName = targetArtifact.name.toLowerCase().endsWith('.zip')
+    const fileName = targetArtifact.name.toLowerCase().endsWith(".zip")
       ? targetArtifact.name
       : `${targetArtifact.name}.zip`;
 
-    const link = document.createElement('a');
+    const link = document.createElement("a");
     link.href = url;
     link.download = fileName;
     document.body.appendChild(link);
     link.click();
     link.remove();
-
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   } catch (err) {
-    console.error("ZIP indirme hatası:", err);
-    alert(`ZIP indirilemedi: ${err.message}`);
+    pushLocalEvent("Sistem", `ZIP indirme hatası: ${err.message}`);
   }
-}
-  window.location.href = '/api/download_latest_zip';
 }
 
 async function sendQuestion() {
-  const inp = document.getElementById('voiceInput');
+  const inp = document.getElementById("voiceInput");
   const q = inp.value.trim();
   if (!q) return;
-  inp.value = '';
+  inp.value = "";
+  pushLocalEvent("Siz", q, false);
 
-  const gemKey = localStorage.getItem('ws_gemini_key');
+  const gemKey = (localStorage.getItem("ws_gemini_key") || "").trim();
   if (gemKey) {
     try {
-      const prompt = `Sen 7/24 Otonom Akademik Araştırma Ofisindeki Baş Koordinatör Doç. Dr. Selim'sin. Hoca sana şunu sordu: "${q}". Şu anki canlı bulut ofis durumu: ${JSON.stringify(liveState)}. Kısa, net, doğal Türkçe ile (2 cümle, markdown işareti olmadan) yanıt ver.`;
+      const prompt = `Sen 7/24 Otonom Akademik Araştırma Ofisindeki Baş Koordinatör Doç. Dr. Selim'sin. Soru: "${q}". Canlı ofis durumu: ${JSON.stringify(liveState)}. Kısa, net, doğal Türkçe ile (2 cümle, markdown işareti olmadan) yanıt ver.`;
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${gemKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
       });
       const d = await r.json();
       const reply = d?.candidates?.[0]?.content?.parts?.[0]?.text || liveState.speech_text_tr;
-      liveState.speech_text_tr = reply;
-      speakTurkish(reply, 0.95, 1.03);
+      pushLocalEvent("Baş Koordinatör", reply, true);
       return;
-    } catch (e) {}
+    } catch (_) {}
   }
 
-  // Gemini anahtari girilmemisse bile canli telemetriden dogrudan sesli durum ozeti uret!
-  const fallbackReply = `Hocam şu anda 7 aşamalı sürecin ${liveState.stage_number || 0}. aşamasındayız, izole hakem turu ${liveState.review_round || 0}. Son rapor: ${liveState.speech_text_tr}`;
-  liveState.speech_text_tr = fallbackReply;
-  speakTurkish(fallbackReply, 0.95, 1.03);
+  const fallbackReply = `Şu anda ${liveState.stage_number || 0}. adımda/modüldeyiz, hakem turu ${liveState.review_round || 0}. Son durum: ${liveState.speech_text_tr}`;
+  pushLocalEvent("Baş Koordinatör", fallbackReply, true);
 }
 
 let recognition = null;
 function toggleMic() {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRec) { alert("Sesli komut için Chrome veya Edge tarayıcısını kullanın."); return; }
-  const btn = document.getElementById('micBtn');
+  if (!SpeechRec) {
+    alert("Sesli komut için Chrome veya Edge tarayıcısını kullanın.");
+    return;
+  }
+  const btn = document.getElementById("micBtn");
   if (!recognition) {
     recognition = new SpeechRec();
-    recognition.lang = 'tr-TR';
+    recognition.lang = "tr-TR";
     recognition.onresult = (e) => {
-      document.getElementById('voiceInput').value = e.results[0][0].transcript;
-      btn.classList.remove('listening');
+      document.getElementById("voiceInput").value = e.results[0][0].transcript;
+      btn.classList.remove("listening");
       sendQuestion();
     };
-    recognition.onend = () => btn.classList.remove('listening');
+    recognition.onend = () => btn.classList.remove("listening");
   }
-  btn.classList.add('listening');
+  btn.classList.add("listening");
   recognition.start();
 }
 
@@ -478,8 +839,12 @@ function renderOffice() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   ctx.strokeStyle = "rgba(148,163,184,0.07)";
-  for (let x = 0; x < canvas.width; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
-  for (let y = 0; y < canvas.height; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+  for (let x = 0; x < canvas.width; x += 40) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+  }
+  for (let y = 0; y < canvas.height; y += 40) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  }
 
   ctx.strokeStyle = "rgba(239,68,68,0.45)";
   ctx.lineWidth = 2;
@@ -494,7 +859,7 @@ function renderOffice() {
     if (isActive) {
       ctx.beginPath();
       ctx.arc(d.x, d.y, 64 + Math.sin(tick * 0.1) * 5, 0, Math.PI * 2);
-      ctx.fillStyle = d.color + "22";
+      ctx.fillStyle = `${d.color}22`;
       ctx.fill();
     }
 
@@ -533,7 +898,7 @@ function renderOffice() {
     ctx.fill();
     ctx.fillStyle = "#fef08a";
     ctx.font = "bold 11px Segoe UI";
-    ctx.fillText("📄 Veri / Makale", cx, cy - 44);
+    ctx.fillText("Veri / Makale", cx, cy - 44);
   }
 
   const actDesk = desks[liveState.active_agent] || desks.koordinator;
@@ -557,7 +922,14 @@ function renderOffice() {
 
   requestAnimationFrame(renderOffice);
 }
+
+writeTaskForm(loadTaskForm());
+bindTaskFormPersistence();
+loadDeviceSettings();
+renderAll();
 renderOffice();
+setInterval(pollState, 4500);
+pollState();
 </script>
 </body>
 </html>
