@@ -94,7 +94,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Otonom 7 Asamali Sistemin Calistirilmasi (Canli Sanal Ofis Yayiniyla)
+      - name: Otonom 13 Modullu Sistemin Calistirilmasi (Canli Sanal Ofis Yayiniyla)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
@@ -110,7 +110,23 @@ jobs:
           WORKSTATION_JOURNAL_FILTER: ${{ inputs.dergi_filtresi }}
           WORKSTATION_NOTES: ${{ inputs.ozel_notlar }}
         run: |
-          python main_orchestrator.py
+          PROJECT_SLUG=$(echo "${WORKSTATION_TOPIC:-akademik_proje}" | tr '[:upper:]' '[:lower:]' | tr -cs '[:alnum:]_' '_' | cut -c1-40)
+          EXCEL_FILE="${WORKSTATION_DATA_SOURCE:-00_Girdi/veri.xlsx}"
+          if [ -n "${WORKSTATION_DATA_SOURCE}" ] && [ ! -f "$EXCEL_FILE" ]; then
+            if [ -f "data_input/${WORKSTATION_DATA_SOURCE}" ]; then
+              EXCEL_FILE="data_input/${WORKSTATION_DATA_SOURCE}"
+            elif [ -f "00_Girdi/${WORKSTATION_DATA_SOURCE}" ]; then
+              EXCEL_FILE="00_Girdi/${WORKSTATION_DATA_SOURCE}"
+            fi
+          fi
+          python main_orchestrator.py \
+            --project "${PROJECT_SLUG}" \
+            --excel "${EXCEL_FILE}" \
+            --journal "${WORKSTATION_JOURNAL_FILTER:-SCIE_Subscription_Q1_Q4}" \
+            --language "${WORKSTATION_LANGUAGE:-English}" \
+            --section_mode "combined" \
+            --start_module 1 \
+            --end_module 13
 
       - name: Nihai Master ZIP Paketini (Makale + Excel + 600 DPI Grafikler + Kodlar) Yukle
         if: always()
