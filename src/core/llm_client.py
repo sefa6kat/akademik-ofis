@@ -2,6 +2,7 @@ import json
 import re
 import time
 from typing import Any, Dict, List, Optional
+
 from google import genai
 from google.genai import types
 
@@ -12,14 +13,16 @@ class UniversalLLMClient:
     def __init__(
         self,
         api_key: str,
-        model_name: str = "gemini-2.5-pro",
+        model_name: Optional[str] = None,
+        model: Optional[str] = None,
         fallback_models: Optional[List[str]] = None,
     ):
         if not api_key:
             raise ValueError("GEMINI_API_KEY bulunamadi. Ortam degiskenini ayarlayin.")
+        resolved_model = model_name or model or "gemini-2.5-pro"
         self.client = genai.Client(api_key=api_key)
-        self.primary_model = model_name
-        self.models: List[str] = [model_name]
+        self.primary_model = resolved_model
+        self.models: List[str] = [resolved_model]
         for fb in (fallback_models or ["gemini-2.5-flash"]):
             if fb and fb not in self.models:
                 self.models.append(fb)
