@@ -19,13 +19,16 @@ class UniversalLLMClient:
     ):
         if not api_key:
             raise ValueError("GEMINI_API_KEY bulunamadi. Ortam degiskenini ayarlayin.")
-        resolved_model = model_name or model or "gemini-2.5-pro"
+        resolved_model = model_name or model or "gemini-3.5-flash-lite"
+        if "2.5-flash" in resolved_model:
+            resolved_model = "gemini-3.5-flash-lite"
         self.client = genai.Client(api_key=api_key)
         self.primary_model = resolved_model
         self.models: List[str] = [resolved_model]
-        for fb in (fallback_models or ["gemini-2.5-flash"]):
-            if fb and fb not in self.models:
-                self.models.append(fb)
+        for fb in (fallback_models or ["gemini-3.5-flash-lite", "gemini-2.5-pro"]):
+            clean_fb = "gemini-3.5-flash-lite" if (fb and "2.5-flash" in fb) else fb
+            if clean_fb and clean_fb not in self.models:
+                self.models.append(clean_fb)
 
     def generate_text(
         self,
