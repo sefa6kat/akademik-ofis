@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7/24 Otonom Akademik Sanal Araştırma Ofisi (Bulut &amp; Mobil Web)</title>
+  <link rel="icon" href="data:," />
+  <title>7/24 Otonom Akademik Sanal Araştırma Ofisi (Hologram &amp; Bulut)</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --panel: #162033;
-      --border: #2b3b55;
+      --bg: #080d16;
+      --panel: #101928;
+      --border: #25364d;
       --accent: #38bdf8;
       --green: #22c55e;
       --amber: #f59e0b;
@@ -58,17 +59,17 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
     }
     canvas {
       width: 100%;
       aspect-ratio: 16 / 9;
       max-height: 62vh;
-      background: #0f172a;
+      background: #090e17;
       border-radius: 14px;
       border: 1px solid var(--border);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
     .voice-bar {
       display: flex;
@@ -93,11 +94,11 @@
       opacity: 0.6;
       cursor: not-allowed;
     }
-    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary { background: var(--accent); color: #08121e; }
     .btn-mic { background: var(--red); color: white; }
     .btn-mic.listening { animation: pulse 1s infinite; background: #dc2626; }
     .btn-green { background: var(--green); color: #052e16; }
-    .btn-ghost { background: #26354d; color: #e2e8f0; }
+    .btn-ghost { background: #1e2d42; color: #e2e8f0; }
     @keyframes pulse {
       0% { transform: scale(1); }
       50% { transform: scale(1.05); }
@@ -137,7 +138,7 @@
       padding: 8px 10px;
       border-radius: 7px;
       border: 1px solid var(--border);
-      background: #0b1120;
+      background: #090e17;
       color: white;
       font-size: 13px;
       margin-bottom: 7px;
@@ -148,7 +149,7 @@
       gap: 7px;
     }
     .m-card {
-      background: #0b1120;
+      background: #090e17;
       padding: 8px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -161,7 +162,7 @@
     .log-box {
       min-height: 150px;
       max-height: 230px;
-      background: #0b1120;
+      background: #090e17;
       border-radius: 8px;
       border: 1px solid var(--border);
       padding: 9px;
@@ -172,7 +173,7 @@
       gap: 6px;
     }
     .log-item {
-      border-bottom: 1px solid #1e293b;
+      border-bottom: 1px solid #1b283b;
       padding-bottom: 4px;
       line-height: 1.35;
     }
@@ -185,7 +186,7 @@
       margin-bottom: 4px;
     }
     details {
-      background: #0b1120;
+      background: #090e17;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 10px;
@@ -214,7 +215,7 @@
       </div>
     </div>
 
-    <canvas id="officeCanvas" width="920" height="518"></canvas>
+    <canvas id="officeCanvas" width="960" height="540"></canvas>
 
     <div class="voice-bar">
       <button type="button" id="micBtn" class="btn-mic" onclick="toggleMic()">Bas &amp; Ekiple Konuş</button>
@@ -230,7 +231,7 @@
 
   <div class="right-sidebar">
     <details id="cloudSettingsBox">
-      <summary>Tek Seferlik Bulut Bağlantı Ayarı (Cihazda Kaydedilir)</summary>
+      <summary>Bulut Bağlantı Ayarı (Oturum / Cihaz)</summary>
       <div style="margin-top:8px;">
         <label>GitHub Kullanıcı Adı / Depo Adı</label>
         <input type="text" id="cfgRepo" placeholder="orn: sefa6kat/akademik-ofis" />
@@ -245,7 +246,7 @@
     <h3>Canlı Bulut Göstergeleri</h3>
     <div class="metrics">
       <div class="m-card"><div style="font-size:11px;color:#94a3b8;">Aşama / Modül</div><div class="m-val" id="mStage">0 / 13</div></div>
-      <div class="m-card"><div style="font-size:11px;color:#94a3b8;">İzole Hakem Turu</div><div class="m-val" id="mRound">0 / 10</div></div>
+      <div class="m-card"><div style="font-size:11px;color:#94a3b8;">İzole Hakem Turu</div><div class="m-val" id="mRound">0 / 13</div></div>
       <div class="m-card"><div style="font-size:11px;color:#94a3b8;">Son Hakem Puanı</div><div class="m-val" id="mScore">-</div></div>
       <div class="m-card"><div style="font-size:11px;color:#94a3b8;">Doğrulanmış DOI</div><div class="m-val" id="mDoi">0</div></div>
     </div>
@@ -254,7 +255,7 @@
       <a id="runLink" href="#" target="_blank" rel="noopener noreferrer" style="color:#f59e0b; display:none; font-size:11.5px;">Bulut Logu ↗</a>
     </div>
 
-    <hr style="border-color:#2b3b55;" />
+    <hr style="border-color:#25364d;" />
     <h3>Bulut İş İstasyonuna Görev Ver</h3>
     <form id="taskForm" onsubmit="event.preventDefault(); triggerCloudOrLocalPipeline();">
       <label>Proje Adı (13-Modül)</label>
@@ -297,7 +298,8 @@
         <div>
           <label>Sert Hakem / Modül Bitiş</label>
           <select id="fRounds">
-            <option value="10" selected>10 İzole Pencere</option>
+            <option value="13" selected>13 (Tam Hat)</option>
+            <option value="10">10 Pencere</option>
             <option value="5">5 Pencere</option>
             <option value="3">3 Pencere</option>
           </select>
@@ -332,23 +334,32 @@ const DEFAULT_TASK_FORM = {
   lang: "English",
   secMode: "combined",
   cal: "true",
-  rounds: "10",
+  rounds: "13",
   notes: ""
 };
 
 const canvas = document.getElementById("officeCanvas");
 const ctx = canvas.getContext("2d");
 let lastSpoken = "";
-let packetAnim = { active: false, x: 155, y: 125, tx: 155, ty: 125, progress: 1 };
+let packetAnim = { active: false, x: 170, y: 155, tx: 480, ty: 155, progress: 1 };
 
 const desks = {
-  koordinator: { x: 155, y: 125, color: "#38bdf8", label: "Baş Koordinatör", sub: "Doç. Dr. Selim" },
-  kalibrator:  { x: 455, y: 125, color: "#22c55e", label: "Veri & Excel Kalibrasyon", sub: "Dr. Elif" },
-  literatur:   { x: 755, y: 125, color: "#a855f7", label: "Literatür & Gerçek DOI", sub: "Arş. Gör. Mert" },
-  istatistik:  { x: 155, y: 365, color: "#f59e0b", label: "İstatistik & 600 DPI Grafik", sub: "Dr. Kaan" },
-  yazar:       { x: 455, y: 365, color: "#ec4899", label: "SCIE Makale Yazarı", sub: "Prof. Dr. Zeynep" },
-  hakem:       { x: 755, y: 365, color: "#ef4444", label: "Camlı Sert Hakem Odası", sub: "10x Yüzüme Vur" }
+  koordinator: { x: 170, y: 155, color: "#38bdf8", label: "Baş Koordinatör", sub: "Doç. Dr. Selim" },
+  kalibrator:  { x: 480, y: 155, color: "#22c55e", label: "Veri & Excel Kalibrasyon", sub: "Dr. Elif" },
+  literatur:   { x: 790, y: 155, color: "#a855f7", label: "Literatür & Gerçek DOI", sub: "Arş. Gör. Mert" },
+  istatistik:  { x: 170, y: 315, color: "#f59e0b", label: "İstatistik & 600 DPI Grafik", sub: "Dr. Kaan" },
+  yazar:       { x: 480, y: 315, color: "#ec4899", label: "SCIE Makale Yazarı", sub: "Prof. Dr. Zeynep" },
+  hakem:       { x: 790, y: 315, color: "#fb7185", label: "Camlı Sert Hakem Odası", sub: "10x Yüzüme Vur" }
 };
+
+const flowEdges = [
+  ["koordinator", "kalibrator"],
+  ["kalibrator", "literatur"],
+  ["koordinator", "istatistik"],
+  ["istatistik", "yazar"],
+  ["literatur", "yazar"],
+  ["yazar", "hakem"]
+];
 
 let liveState = {
   status: "ready",
@@ -357,7 +368,7 @@ let liveState = {
   stage_number: 0,
   total_stages: 13,
   review_round: 0,
-  total_review_rounds: 10,
+  total_review_rounds: 13,
   rigor_score: null,
   verified_doi_count: 0,
   selected_journal: "-",
@@ -398,9 +409,11 @@ function writeTaskForm(data) {
 }
 
 function saveTaskForm() {
+  const cfg = readTaskForm();
   try {
-    localStorage.setItem(TASK_FORM_KEY, JSON.stringify(readTaskForm()));
+    localStorage.setItem(TASK_FORM_KEY, JSON.stringify(cfg));
   } catch (_) {}
+  return cfg;
 }
 
 function loadTaskForm() {
@@ -439,21 +452,32 @@ function detectDefaultRepo() {
   return "";
 }
 
+function getStoredToken() {
+  return (sessionStorage.getItem("ws_gh_token") || localStorage.getItem("ws_gh_token") || "").trim();
+}
+
 function loadDeviceSettings() {
   document.getElementById("cfgRepo").value = detectDefaultRepo();
-  document.getElementById("cfgGhToken").value = localStorage.getItem("ws_gh_token") || "";
-  document.getElementById("cfgGeminiKey").value = localStorage.getItem("ws_gemini_key") || "";
-  if (!localStorage.getItem("ws_gh_token") && location.protocol.startsWith("http") && !location.hostname.includes("127.0.0.1")) {
+  document.getElementById("cfgGhToken").value = getStoredToken();
+  document.getElementById("cfgGeminiKey").value = sessionStorage.getItem("ws_gemini_key") || localStorage.getItem("ws_gemini_key") || "";
+  if (!getStoredToken() && location.protocol.startsWith("http") && !location.hostname.includes("127.0.0.1")) {
     document.getElementById("cloudSettingsBox").open = true;
   }
 }
 
 function saveDeviceSettings() {
-  localStorage.setItem("ws_gh_repo", document.getElementById("cfgRepo").value.trim());
-  localStorage.setItem("ws_gh_token", document.getElementById("cfgGhToken").value.trim());
-  localStorage.setItem("ws_gemini_key", document.getElementById("cfgGeminiKey").value.trim());
+  const repoVal = document.getElementById("cfgRepo").value.trim();
+  const ghVal = document.getElementById("cfgGhToken").value.trim();
+  const gemVal = document.getElementById("cfgGeminiKey").value.trim();
+
+  localStorage.setItem("ws_gh_repo", repoVal);
+  sessionStorage.setItem("ws_gh_token", ghVal);
+  sessionStorage.setItem("ws_gemini_key", gemVal);
+  localStorage.removeItem("ws_gh_token");
+  localStorage.removeItem("ws_gemini_key");
+
   document.getElementById("cloudSettingsBox").open = false;
-  speakTurkish("Bulut bağlantı ayarlarınız bu cihaza kaydedildi.");
+  speakTurkish("Bulut bağlantı ayarlarınız bu oturum için kaydedildi.");
   pollState();
 }
 
@@ -485,7 +509,7 @@ function renderAll() {
 
   const maxStage = s.total_stages || 13;
   document.getElementById("mStage").textContent = `${s.stage_number || 0} / ${maxStage}`;
-  document.getElementById("mRound").textContent = `${s.review_round || 0} / ${s.total_review_rounds || 10}`;
+  document.getElementById("mRound").textContent = `${s.review_round || 0} / ${s.total_review_rounds || 13}`;
   document.getElementById("mScore").textContent = s.rigor_score != null ? `${s.rigor_score}/100` : "-";
   document.getElementById("mDoi").textContent = s.verified_doi_count || 0;
   document.getElementById("mJournal").textContent = s.selected_journal || readTaskForm().topic.slice(0, 32) || "-";
@@ -529,23 +553,24 @@ function pushLocalEvent(agentName, message, speech = false) {
 }
 
 function resetMetricsForNewRun(formCfg) {
+  const safeCfg = formCfg || readTaskForm();
   const time = new Date().toLocaleTimeString("tr-TR");
   liveState = {
     status: "running",
     active_agent: "koordinator",
-    speech_text_tr: `${formCfg.project} projesi için koşu başlatıldı.`,
+    speech_text_tr: `${safeCfg.project} projesi için koşu başlatıldı.`,
     stage_number: 1,
     total_stages: 13,
     review_round: 0,
-    total_review_rounds: Number.parseInt(formCfg.rounds, 10) || 10,
+    total_review_rounds: Number.parseInt(safeCfg.rounds, 10) || 13,
     rigor_score: null,
     verified_doi_count: 0,
-    selected_journal: formCfg.project,
+    selected_journal: safeCfg.project,
     recent_events: [
       {
         time,
         agent_name: "Baş Koordinatör",
-        message: `Yeni koşu başlatıldı (${formCfg.project} | ${formCfg.url} | ${formCfg.lang})`
+        message: `Yeni koşu başlatıldı (${safeCfg.project} | ${safeCfg.url} | ${safeCfg.lang})`
       }
     ],
     last_synced_at: time
@@ -580,7 +605,7 @@ function applyStateToUI(s) {
 
 async function pollState() {
   const repo = (localStorage.getItem("ws_gh_repo") || "").trim();
-  const token = (localStorage.getItem("ws_gh_token") || "").trim();
+  const token = getStoredToken();
 
   if (repo && token) {
     try {
@@ -643,7 +668,7 @@ async function uploadFileToGitHubRepo(repo, token, file) {
 async function triggerCloudOrLocalPipeline() {
   const formCfg = saveTaskForm();
   const repo = (localStorage.getItem("ws_gh_repo") || "").trim();
-  const token = (localStorage.getItem("ws_gh_token") || "").trim();
+  const token = getStoredToken();
   const excelFile = document.getElementById("fExcel").files[0];
   const btn = document.getElementById("startBtn");
 
@@ -661,6 +686,7 @@ async function triggerCloudOrLocalPipeline() {
         saveTaskForm();
       }
 
+      const endMod = String(Math.min(13, Math.max(1, Number.parseInt(formCfg.rounds, 10) || 13)));
       const wfResp = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/academic_workstation.yml/dispatches`, {
         method: "POST",
         headers: {
@@ -678,18 +704,18 @@ async function triggerCloudOrLocalPipeline() {
             language: formCfg.lang,
             section_mode: formCfg.secMode,
             start_module_or_rounds: "1",
-            end_module: "13"
+            end_module: endMod
           }
         })
       });
 
       if (wfResp.status === 204 || wfResp.ok) {
-        pushLocalEvent("Baş Koordinatör", "Bulut iş istasyonu tetiklendi; 13 modüllük hat çalışmaya başladı.", true);
+        pushLocalEvent("Baş Koordinatör", `Bulut iş istasyonu tetiklendi (Modül 1-${endMod}); hat çalışmaya başladı.`, true);
         setTimeout(pollState, 2000);
       } else {
         const errTxt = await wfResp.text();
         liveState.status = "error";
-        pushLocalEvent("Sistem", `Bulut tetikleme hatası: ${errTxt}`);
+        pushLocalEvent("Sistem", `Bulut tetikleme hatası (${wfResp.status}): ${errTxt}`);
       }
     } catch (err) {
       liveState.status = "error";
@@ -725,14 +751,14 @@ async function triggerCloudOrLocalPipeline() {
 
 async function downloadLatestCloudZip() {
   const repo = (localStorage.getItem("ws_gh_repo") || "").trim();
-  const token = (localStorage.getItem("ws_gh_token") || "").trim();
+  const token = getStoredToken();
 
   if (!repo || !token) {
     try {
       window.location.href = "/api/download_latest_zip";
       return;
     } catch (_) {}
-    alert("Tarayıcıda GitHub depo veya token bilgisi kayıtlı değil.");
+    alert("Bu oturumda GitHub depo veya token bilgisi kayıtlı değil.");
     return;
   }
 
@@ -791,7 +817,7 @@ async function sendQuestion() {
   inp.value = "";
   pushLocalEvent("Siz", q, false);
 
-  const gemKey = (localStorage.getItem("ws_gemini_key") || "").trim();
+  const gemKey = (sessionStorage.getItem("ws_gemini_key") || "").trim();
   if (gemKey) {
     try {
       const prompt = `Sen 7/24 Otonom Akademik Araştırma Ofisindeki Baş Koordinatör Doç. Dr. Selim'sin. Soru: "${q}". Canlı ofis durumu: ${JSON.stringify(liveState)}. Kısa, net, doğal Türkçe ile (2 cümle, markdown işareti olmadan) yanıt ver.`;
@@ -834,90 +860,214 @@ function toggleMic() {
 }
 
 let tick = 0;
+function drawHologramFigure(x, y, color, isActive, bob) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = `${color}28`;
+  ctx.lineWidth = isActive ? 2.2 : 1.5;
+
+  // Hologram kaide halkası
+  ctx.beginPath();
+  ctx.ellipse(x, y + 36, 48, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Çalışma masası ve monitör
+  ctx.strokeRect(x - 42, y + 6, 84, 24);
+  ctx.strokeRect(x - 16, y - 10, 32, 16);
+
+  // Hologram araştırmacı silüeti
+  ctx.beginPath();
+  ctx.arc(x, y - 28 + bob, 9.5, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(x - 14, y - 14 + bob);
+  ctx.quadraticCurveTo(x, y - 20 + bob, x + 14, y - 14 + bob);
+  ctx.lineTo(x + 11, y + 5 + bob);
+  ctx.lineTo(x - 11, y + 5 + bob);
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.restore();
+}
+
 function renderOffice() {
   tick++;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  ctx.strokeStyle = "rgba(148,163,184,0.07)";
-  for (let x = 0; x < canvas.width; x += 40) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
-  }
-  for (let y = 0; y < canvas.height; y += 40) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  // 1. Koyudan laciverte laboratuvar arka planı
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height * 0.76);
+  bgGrad.addColorStop(0, "#0b1320");
+  bgGrad.addColorStop(0.55, "#132238");
+  bgGrad.addColorStop(1, "#0d1726");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height * 0.76);
+
+  // Uzak laboratuvar dolapları ve pencere ışıltısı
+  ctx.fillStyle = "rgba(15, 23, 42, 0.75)";
+  ctx.fillRect(26, 36, 150, 175);
+  ctx.fillRect(784, 36, 150, 175);
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.14)";
+  ctx.strokeRect(26, 36, 150, 175);
+  ctx.strokeRect(784, 36, 150, 175);
+
+  // 2. Ön plandaki doğal ahşap çalışma masası
+  const deskY = 398;
+  const woodGrad = ctx.createLinearGradient(0, deskY, 0, canvas.height);
+  woodGrad.addColorStop(0, "#5c3c24");
+  woodGrad.addColorStop(0.45, "#472c18");
+  woodGrad.addColorStop(1, "#2d1a0d");
+  ctx.fillStyle = woodGrad;
+  ctx.fillRect(0, deskY, canvas.width, canvas.height - deskY);
+
+  // Masa üstü ince ahşap damarları ve yansıma
+  ctx.strokeStyle = "rgba(255, 214, 170, 0.08)";
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 6; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, deskY + 18 + i * 22);
+    ctx.lineTo(canvas.width, deskY + 22 + i * 22);
+    ctx.stroke();
   }
 
-  ctx.strokeStyle = "rgba(239,68,68,0.45)";
+  // 3. Masadaki hologram projeksiyon diski ve yukarı yayılan ışık konisi
+  const projX = 480;
+  const projY = 448;
+  const coneGrad = ctx.createLinearGradient(projX, projY - 8, projX, 95);
+  coneGrad.addColorStop(0, "rgba(56, 189, 248, 0.28)");
+  coneGrad.addColorStop(0.6, "rgba(56, 189, 248, 0.08)");
+  coneGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+  ctx.fillStyle = coneGrad;
+  ctx.beginPath();
+  ctx.moveTo(projX - 66, projY - 6);
+  ctx.lineTo(40, 95);
+  ctx.lineTo(920, 95);
+  ctx.lineTo(projX + 66, projY - 6);
+  ctx.closePath();
+  ctx.fill();
+
+  // Hologram projeksiyon cihazı
+  ctx.fillStyle = "#1e293b";
+  ctx.strokeStyle = "#38bdf8";
   ctx.lineWidth = 2;
-  ctx.strokeRect(630, 265, 255, 215);
-  ctx.fillStyle = "rgba(239,68,68,0.06)";
-  ctx.fillRect(630, 265, 255, 215);
+  ctx.beginPath();
+  ctx.ellipse(projX, projY + 6, 76, 20, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
 
+  const emitterGlow = ctx.createRadialGradient(projX, projY - 2, 3, projX, projY - 2, 44);
+  emitterGlow.addColorStop(0, "rgba(186, 230, 253, 0.95)");
+  emitterGlow.addColorStop(0.45, "rgba(56, 189, 248, 0.45)");
+  emitterGlow.addColorStop(1, "rgba(56, 189, 248, 0)");
+  ctx.fillStyle = emitterGlow;
+  ctx.beginPath();
+  ctx.ellipse(projX, projY - 2, 44, 14, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 4. Hologram iş akışı bağlantı çizgileri
+  flowEdges.forEach(([fromId, toId]) => {
+    const a = desks[fromId];
+    const b = desks[toId];
+    if (!a || !b) return;
+    ctx.save();
+    ctx.strokeStyle = "rgba(125, 211, 252, 0.34)";
+    ctx.setLineDash([6, 6]);
+    ctx.lineDashOffset = -tick * 0.8;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y + 4);
+    ctx.lineTo(b.x, b.y + 4);
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // Camlı Sert Hakem Odası çerçevesi (sağ alt hologram kutusu)
+  ctx.save();
+  ctx.strokeStyle = "rgba(251, 113, 133, 0.65)";
+  ctx.fillStyle = "rgba(251, 113, 133, 0.06)";
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.roundRect(685, 255, 210, 112, 10);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // 5. Hologram ajan masaları ve karakterleri
   Object.entries(desks).forEach(([id, d]) => {
     const isActive = liveState.active_agent === id;
-    const bob = isActive ? Math.sin(tick * 0.15) * 4 : 0;
+    const bob = isActive ? Math.sin(tick * 0.14) * 3.5 : Math.sin(tick * 0.05 + d.x) * 1.2;
 
     if (isActive) {
+      const aura = ctx.createRadialGradient(d.x, d.y, 10, d.x, d.y, 74 + Math.sin(tick * 0.1) * 5);
+      aura.addColorStop(0, `${d.color}38`);
+      aura.addColorStop(1, `${d.color}00`);
+      ctx.fillStyle = aura;
       ctx.beginPath();
-      ctx.arc(d.x, d.y, 64 + Math.sin(tick * 0.1) * 5, 0, Math.PI * 2);
-      ctx.fillStyle = `${d.color}22`;
+      ctx.arc(d.x, d.y, 78, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    ctx.fillStyle = "#1e293b";
-    ctx.strokeStyle = isActive ? d.color : "#475569";
-    ctx.lineWidth = isActive ? 2.5 : 1.2;
+    drawHologramFigure(d.x, d.y, d.color, isActive, bob);
+
+    // Koyu etiket bandı (okunabilirlik için)
+    ctx.fillStyle = "rgba(8, 15, 28, 0.86)";
+    ctx.strokeStyle = isActive ? d.color : "rgba(148, 163, 184, 0.35)";
+    ctx.lineWidth = isActive ? 1.8 : 1;
     ctx.beginPath();
-    ctx.roundRect(d.x - 75, d.y - 25, 150, 64, 10);
+    ctx.roundRect(d.x - 92, d.y + 48, 184, 34, 6);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = isActive ? d.color : "#334155";
-    ctx.fillRect(d.x - 22, d.y - 18, 44, 24);
-
-    ctx.beginPath();
-    ctx.arc(d.x, d.y - 46 + bob, 16, 0, Math.PI * 2);
-    ctx.fillStyle = d.color;
-    ctx.fill();
-
     ctx.fillStyle = "#f8fafc";
-    ctx.font = "bold 12px Segoe UI";
+    ctx.font = "bold 11.5px Segoe UI";
     ctx.textAlign = "center";
-    ctx.fillText(d.label, d.x, d.y + 56);
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "11px Segoe UI";
-    ctx.fillText(d.sub, d.x, d.y + 72);
+    ctx.fillText(d.label, d.x, d.y + 62);
+
+    ctx.fillStyle = d.color;
+    ctx.font = "10.5px Segoe UI";
+    ctx.fillText(d.sub, d.x, d.y + 75);
   });
 
+  // 6. Aktif veri / makale paketi animasyonu
   if (packetAnim.active && packetAnim.progress < 1) {
     packetAnim.progress = Math.min(1, packetAnim.progress + 0.025);
     const cx = packetAnim.x + (packetAnim.tx - packetAnim.x) * packetAnim.progress;
     const cy = packetAnim.y + (packetAnim.ty - packetAnim.y) * packetAnim.progress;
-    ctx.fillStyle = "#facc15";
-    ctx.beginPath();
-    ctx.arc(cx, cy - 30, 8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#fef08a";
-    ctx.font = "bold 11px Segoe UI";
-    ctx.fillText("Veri / Makale", cx, cy - 44);
-  }
 
-  const actDesk = desks[liveState.active_agent] || desks.koordinator;
-  const msg = (liveState.speech_text_tr || "").slice(0, 115);
-  if (msg) {
-    ctx.fillStyle = "rgba(15, 23, 42, 0.94)";
-    ctx.strokeStyle = actDesk.color;
-    ctx.lineWidth = 1.8;
-    const bx = Math.min(Math.max(actDesk.x - 165, 16), canvas.width - 346);
-    const by = Math.max(actDesk.y - 118, 12);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+    ctx.strokeStyle = "#facc15";
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.roundRect(bx, by, 330, 46, 9);
+    ctx.roundRect(cx - 46, cy - 28, 92, 20, 5);
     ctx.fill();
     ctx.stroke();
+
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "bold 10.5px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText("Veri / Makale", cx, cy - 14);
+  }
+
+  // 7. Üst sol durum balonu
+  const actDesk = desks[liveState.active_agent] || desks.koordinator;
+  const msg = (liveState.speech_text_tr || "").slice(0, 110);
+  if (msg) {
+    ctx.fillStyle = "rgba(10, 18, 32, 0.88)";
+    ctx.strokeStyle = actDesk.color;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(24, 20, 410, 46, 8);
+    ctx.fill();
+    ctx.stroke();
+
     ctx.fillStyle = "#f8fafc";
     ctx.font = "11.5px Segoe UI";
     ctx.textAlign = "left";
-    ctx.fillText(msg.slice(0, 56), bx + 10, by + 19);
-    if (msg.length > 56) ctx.fillText(msg.slice(56, 112), bx + 10, by + 36);
+    ctx.fillText(msg.slice(0, 62), 36, 39);
+    if (msg.length > 62) {
+      ctx.fillText(msg.slice(62, 110), 36, 56);
+    }
   }
 
   requestAnimationFrame(renderOffice);
