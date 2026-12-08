@@ -35,6 +35,31 @@ def _requirements_fingerprint(repo_root: str) -> str:
     return hashlib.sha256(req_path.read_bytes()).hexdigest()[:16]
 
 
+def _cleanup_stale_tar_files(cfg: PipelineConfig, selected_modules: list[int]) -> None:
+    if not any(m in (12, 13) for m in selected_modules):
+        return
+    search_roots = {Path(cfg.repo_root)}
+    for attr in ("project_dir", "output_dir", "archive_dir", "bundle_dir"):
+        val = getattr(cfg, attr, None)
+        if val:
+            search_roots.add(Path(val))
+
+    removed = 0
+    for root in search_roots:
+        if not root.exists():
+            continue
+        for pat in ("*.tar", "*.tar.gz", "*.tgz", "*.tmp"):
+            for p in root.rglob(pat):
+                if p.is_file():
+                    try:
+                        p.unlink()
+                        removed += 1
+                    except OSError:
+                        pass
+    if removed:
+        print(f"[CLEANUP] {removed} adet eski .tar/.tmp dosya temizlendi.")
+
+
 def ensure_runtime_once(
     repo_root: str,
     required_python_modules: tuple[str, ...] = ("docx", "openpyxl", "pandas"),
@@ -127,6 +152,8 @@ def main():
         language=args.language,
         section_mode=args.section_mode,
     )
+
+    _cleanup_stale_tar_files(cfg, selected_modules)
 
     env_info = ensure_runtime_once(
         repo_root=cfg.repo_root,
