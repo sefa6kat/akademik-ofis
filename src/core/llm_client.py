@@ -1,38 +1,75 @@
 import json
 import re
 import time
-from typing import Any, Dict, Optional
-import google.generativeai as genai
+from typing import Any, Dict, List, Optional
+from google import genai
+from google.genai import types
+
 
 class UniversalLLMClient:
-    """Sifir halüsinasyon ve kilitli sayi kurallariyla calisan evrensel LLM istemcisi."""
+    """Sifir halusinasyon ve kilitli sayi kurallariyla calisan evrensel LLM istemcisi."""
 
-    def __init__(self, api_key: str, model_name: str = "gemini-2.5-pro"):
+    def __init__(
+        self,
+        api_key: str,
+        model_name: str = "gemini-2.5-pro",
+        fallback_models: Optional[List[str]] = None,
+    ):
         if not api_key:
             raise ValueError("GEMINI_API_KEY bulunamadi. Ortam degiskenini ayarlayin.")
-        genai.configure(api_key=api_key)
-        self.model = genai.GenerativeModel(model_name)
+        self.client = genai.Client(api_key=api_key)
+        self.primary_model = model_name
+        self.models: List[str] = [model_name]
+        for fb in (fallback_models or ["gemini-2.5-flash"]):
+            if fb and fb not in self.models:
+                self.models.append(fb)
 
-    def generate_text(self, system_prompt: str, user_prompt: str, temperature: float = 0.2) -> str:
-        full_prompt = f"SYSTEM INSTRUCTIONS:\n{system_prompt}\n\nUSER TASK:\n{user_prompt}"
-        for attempt in range(3):
-            try:
-                resp = self.model.generate_content(
-                    full_prompt,
-                    generation_config=genai.types.GenerationConfig(temperature=temperature)
-                )
-                return resp.text.strip()
-            except Exception as e:
-                if attempt == 2:
-                    raise RuntimeError(f"LLM cagrisi 3 denemede basarisiz oldu: {e}")
-                time.sleep(2 ** attempt)
-        return ""
+    def generate_text(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.2,
+    ) -> str:
+        last_error: Optional[Exception] = None
+        for model_id in self.models:
+            for attempt in range(3):
+                try:
+                    resp = self.client.models.generate_content(
+                        model=model_id,
+                        contents=user_prompt,
+                        config=types.GenerateContentConfig(
+                            system_instruction=system_prompt,
+                            temperature=temperature,
+                        ),
+                    )
+                    text = (resp.text or "").strip()
+                    if text:
+                        return text
+                    raise ValueError(f"Bos yanit dondu (model={model_id})")
+                except Exception as e:
+                    last_error = e
+                    if attempt < 2:
+                        time.sleep(2 ** attempt)
+        raise RuntimeError(f"LLM cagrisi tum modellerde basarisiz oldu: {last_error}")
+
+    def _extract_json_block(self, raw: str) -> str:
+        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip(), flags=re.MULTILINE).strip()
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            return cleaned[start : end + 1]
+        return cleaned
 
     def generate_json(self, system_prompt: str, user_prompt: str) -> Dict[str, Any]:
         raw = self.generate_text(
-            system_prompt + "\nYalnizca gecerli bir JSON nesnesi dondur. Markdown kod blogu kullanma.",
+            system_prompt
+            + "\nYalnizca gecerli bir JSON nesnesi dondur. Markdown kod blogu veya ek aciklama kullanma.",
             user_prompt,
-            temperature=0.1
+            temperature=0.1,
         )
-        cleaned = re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.MULTILINE).strip()
-        return json.loads(cleaned)
+        candidate = self._extract_json_block(raw)
+        try:
+            return json.loads(candidate)
+        except json.JSONDecodeError:
+            repaired = re.sub(r",\s*([}\]])", r"\1", candidate)
+            return json.loads(repaired)
