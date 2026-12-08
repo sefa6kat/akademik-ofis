@@ -1,24 +1,24 @@
 {
-  "status": "error",
+  "status": "completed",
   "active_agent": "koordinator",
-  "speech_text_tr": "13 modullu kosu sirasinda hata olustu, loglari kontrol edin.",
-  "stage_number": 1,
+  "speech_text_tr": "13 modullu hat tamamlandi, yayin ZIP paketi hazir.",
+  "stage_number": 13,
   "total_stages": 13,
   "review_round": 0,
   "total_review_rounds": 13,
   "verified_doi_count": 0,
   "selected_journal": "Computers and Electronics in Agriculture",
-  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/48154892573",
+  "github_run_url": "https://github.com/sefa6kat/akademik-ofis/actions/runs/48156121266",
   "recent_events": [
     {
-      "time": "20:34:31",
+      "time": "20:40:33",
       "agent_name": "Baş Koordinatör",
       "message": "13 modullu kosu baslatildi: gol_calismasi (1-13)"
     },
     {
-      "time": "20:34:54",
+      "time": "20:42:51",
       "agent_name": "Baş Koordinatör",
-      "message": "13 modullu kosu sirasinda hata olustu, loglari kontrol edin."
+      "message": "13 modullu hat tamamlandi, yayin ZIP paketi hazir."
     }
   ]
 }
