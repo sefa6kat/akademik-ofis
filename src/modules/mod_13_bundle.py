@@ -6,6 +6,7 @@ from src.config import PipelineConfig
 
 def run_module_13(cfg: PipelineConfig):
     out_dir = cfg.module_dir(13)
+    os.makedirs(out_dir, exist_ok=True)
     zip_path = os.path.join(out_dir, "Modul_13_Yayin_Paketi.zip")
     tmp_zip_path = f"{zip_path}.tmp"
 
@@ -31,7 +32,7 @@ def run_module_13(cfg: PipelineConfig):
             fig_dir = os.path.join(cfg.module_dir(2), "Modul_02_Figurler")
             if os.path.isdir(fig_dir):
                 for fname in sorted(os.listdir(fig_dir)):
-                    if fname.endswith(".tmp"):
+                    if fname.endswith((".tmp", ".tar", ".tar.gz")):
                         continue
                     f_path = os.path.join(fig_dir, fname)
                     if os.path.isfile(f_path):
@@ -51,7 +52,6 @@ def run_module_13(cfg: PipelineConfig):
             except OSError:
                 pass
 
-    # Workflow uyumlulugu icin output_bundle dizinine de kopyala
     bundle_dir = "output_bundle"
     os.makedirs(bundle_dir, exist_ok=True)
     bundle_zip_path = os.path.join(bundle_dir, "Modul_13_Yayin_Paketi.zip")
@@ -60,4 +60,7 @@ def run_module_13(cfg: PipelineConfig):
     except OSError as e:
         print(f"[UYARI] output_bundle kopyalama basarisiz: {e}")
 
-    print(f"[OK] Modul 13 tamamlandi: {zip_path} ({added_files} dosya paketlendi)")
+    if added_files == 0:
+        print(f"[UYARI] Modul 13 paketine eklenecek hedef dosya bulunamadi: {zip_path}")
+    else:
+        print(f"[OK] Modul 13 tamamlandi: {zip_path} ({added_files} dosya paketlendi)")
