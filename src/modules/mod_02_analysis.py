@@ -1,5 +1,8 @@
+import glob
 import json
 import os
+import shutil
+import subprocess
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -18,6 +21,29 @@ def _is_analysis_numeric(series: pd.Series, col_name: str) -> bool:
     if any(lowered == kw or lowered.startswith(kw + "_") or lowered.endswith("_" + kw) for kw in NON_OUTCOME_KEYWORDS):
         return False
     return series.dropna().nunique() > 1
+
+
+def _find_r_script() -> str:
+    preferred = os.path.join("r_scripts", "bivariate_kde.R")
+    if os.path.isfile(preferred):
+        return preferred
+    candidates = sorted(glob.glob(os.path.join("r_scripts", "*.R"))) + sorted(glob.glob(os.path.join("r_scripts", "*.r")))
+    return candidates[0] if candidates else ""
+
+
+def _select_best_pair(df: pd.DataFrame, num_cols: list[str]) -> tuple[str, str]:
+    if len(num_cols) < 2:
+        return ("", "")
+    corr = df[num_cols].corr(method="pearson").abs()
+    best_pair = (num_cols[0], num_cols[1])
+    best_r = -1.0
+    for i in range(len(num_cols)):
+        for j in range(i + 1, len(num_cols)):
+            val = corr.iloc[i, j]
+            if np.isfinite(val) and val > best_r:
+                best_r = float(val)
+                best_pair = (num_cols[i], num_cols[j])
+    return best_pair
 
 
 def run_module_02(cfg: PipelineConfig, llm: UniversalLLMClient):
@@ -113,6 +139,38 @@ def run_module_02(cfg: PipelineConfig, llm: UniversalLLMClient):
                     "file": "Figure_02_Group_Comparison.png",
                     "caption": f"Distribution of {best_y} across {g_col} groups (p = {best_test['p_value']}).",
                 })
+
+    # 4. R (ggplot2) 600 DPI Bivariate Kernel Density Grafigi
+    r_script_path = _find_r_script()
+    if r_script_path and shutil.which("Rscript") and len(num_cols) >= 2:
+        x_col, y_col = _select_best_pair(df, num_cols)
+        pair_df = df[[x_col, y_col]].dropna().rename(columns={x_col: "X_Var", y_col: "Y_Var"})
+        if len(pair_df) >= 5:
+            r_csv_path = os.path.join(fig_dir, "bivariate_kde_input.csv")
+            r_png_path = os.path.join(fig_dir, "Figure_03_Bivariate_KDE.png")
+            r_pdf_path = os.path.join(fig_dir, "Figure_03_Bivariate_KDE.pdf")
+            pair_df.to_csv(r_csv_path, index=False)
+
+            cmd = [
+                "Rscript",
+                r_script_path,
+                r_csv_path,
+                r_png_path,
+                r_pdf_path,
+                str(x_col),
+                str(y_col),
+            ]
+            res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+            if res.returncode == 0 and os.path.isfile(r_png_path):
+                fig_num = len(locked_stats["figures"]) + 1
+                locked_stats["figures"].append({
+                    "figure_id": f"Figure {fig_num}",
+                    "file": "Figure_03_Bivariate_KDE.png",
+                    "pdf_file": "Figure_03_Bivariate_KDE.pdf",
+                    "caption": f"Bivariate kernel density topology and non-parametric LOESS trajectory between {x_col} and {y_col}.",
+                })
+            else:
+                print(f"[UYARI] Rscript grafik uretimi basarisiz ({r_script_path}): {res.stderr.strip()}")
 
     # Istatistik tablolarini Excel olarak kaydet
     stat_xlsx = os.path.join(out_dir, "Modul_02_Istatistik_Tablolari.xlsx")
