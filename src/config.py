@@ -1,6 +1,7 @@
 import os
+import shutil
 from dataclasses import dataclass, field
-from typing import List
+
 
 @dataclass
 class PipelineConfig:
@@ -15,6 +16,40 @@ class PipelineConfig:
     figure_dpi: int = 600
     gemini_model: str = "gemini-2.5-pro"
     gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", ""))
+
+    def __post_init__(self) -> None:
+        os.makedirs(self.project_root, exist_ok=True)
+        resolved_excel = self._resolve_input_excel(self.input_excel)
+        if resolved_excel:
+            self.input_excel = resolved_excel
+            target_input_copy = os.path.join(self.module_dir(0), os.path.basename(resolved_excel))
+            if os.path.abspath(resolved_excel) != os.path.abspath(target_input_copy):
+                try:
+                    shutil.copy2(resolved_excel, target_input_copy)
+                except OSError:
+                    pass
+
+        if self.language == "Turkish" and self.citation_style == "elsevier_numbered":
+            self.citation_style = "apa"
+
+    def _resolve_input_excel(self, raw_path: str) -> str:
+        candidates = []
+        if raw_path:
+            candidates.extend([
+                raw_path,
+                os.path.join(self.project_root, raw_path),
+                os.path.join("00_Girdi", os.path.basename(raw_path)),
+                os.path.join("data_input", os.path.basename(raw_path)),
+                os.path.join(self.project_root, "00_Girdi", os.path.basename(raw_path)),
+            ])
+        candidates.extend([
+            "00_Girdi/veri.xlsx",
+            "data_input/veri.xlsx",
+        ])
+        for path in candidates:
+            if path and os.path.isfile(path):
+                return path
+        return raw_path
 
     @property
     def project_root(self) -> str:
