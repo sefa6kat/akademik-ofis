@@ -1,11 +1,16 @@
 import json
 import os
+from typing import Any
+
 import docx
+from docx.document import Document as DocxDocument
 from docx.shared import Inches
+from docx.text.paragraph import Paragraph
+
 from src.config import PipelineConfig
 
 
-def _load_json_safe(path: str, label: str, default):
+def _load_json_safe(path: str, label: str, default: Any) -> Any:
     if not os.path.isfile(path):
         if label == "Modul 03 Blueprint":
             raise FileNotFoundError(f"{label} bulunamadi: {path}")
@@ -27,7 +32,7 @@ def _resolve_article_title(blueprint: dict) -> str:
     return aim[:180] if aim else "Research Article"
 
 
-def _copy_paragraph_safe(master: docx.Document, p: docx.paragraph.Paragraph, is_first_non_empty: bool) -> None:
+def _copy_paragraph_safe(master: DocxDocument, p: Paragraph, is_first_non_empty: bool) -> None:
     text = p.text.strip()
     if not text:
         return
@@ -46,6 +51,8 @@ def _copy_paragraph_safe(master: docx.Document, p: docx.paragraph.Paragraph, is_
 
 def run_module_10(cfg: PipelineConfig):
     out_dir = cfg.module_dir(10)
+    os.makedirs(out_dir, exist_ok=True)
+
     blueprint = _load_json_safe(
         os.path.join(cfg.module_dir(3), "Modul_03_Blueprint.json"),
         "Modul 03 Blueprint",
@@ -57,7 +64,7 @@ def run_module_10(cfg: PipelineConfig):
         {},
     )
 
-    master = docx.Document()
+    master: DocxDocument = docx.Document()
     title = _resolve_article_title(blueprint)
     master.add_heading(title, level=0)
 
@@ -77,7 +84,7 @@ def run_module_10(cfg: PipelineConfig):
     for mod_idx, fname in section_files:
         fpath = os.path.join(cfg.module_dir(mod_idx), fname)
         if os.path.isfile(fpath):
-            sub_doc = docx.Document(fpath)
+            sub_doc: DocxDocument = docx.Document(fpath)
             seen_first = False
             for p in sub_doc.paragraphs:
                 if p.text and p.text.strip():
