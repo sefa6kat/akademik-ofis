@@ -1,6 +1,9 @@
 import os
 import zipfile
+
 from src.config import PipelineConfig
+
+EXCLUDED_SUFFIXES = (".tmp", ".tar", ".tar.gz", ".tgz", ".bak")
 
 
 def run_module_12(cfg: PipelineConfig):
@@ -22,7 +25,7 @@ def run_module_12(cfg: PipelineConfig):
                     continue
                 for root, _, files in os.walk(m_dir):
                     for file in sorted(files):
-                        if file.endswith((".tmp", ".tar", ".tar.gz")):
+                        if file.lower().endswith(EXCLUDED_SUFFIXES):
                             continue
                         full_p = os.path.join(root, file)
                         abs_full = os.path.abspath(full_p)
@@ -37,9 +40,10 @@ def run_module_12(cfg: PipelineConfig):
                         except OSError as e:
                             print(f"[UYARI] Arsivlenemedi ({rel_p}): {e}")
 
-        if os.path.exists(zip_path):
-            os.remove(zip_path)
-        os.replace(tmp_zip_path, zip_path)
+        if added_files > 0:
+            if os.path.exists(zip_path):
+                os.remove(zip_path)
+            os.replace(tmp_zip_path, zip_path)
     finally:
         if os.path.exists(tmp_zip_path):
             try:
